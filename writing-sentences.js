@@ -302,5 +302,17 @@ window.WRITING = [
   { id:'b4t17', diff:'easy', level:'Básico 4', pt:'A Elsa tem olhos azuis.', accept:['エルザさんは めが あおいです。'] },
   { id:'b4t18', diff:'easy', level:'Básico 4', pt:'Estou com dor de cabeça.', accept:['わたしは あたまが いたいです。','あたまが いたいです。'] },
   { id:'b4t19', diff:'easy', level:'Básico 4', pt:'O coelho tem orelhas compridas.', accept:['うさぎは みみが ながいです。'] },
-  { id:'b4t20', diff:'easy', level:'Básico 4', pt:'O gato tem pelo curto.', accept:['ねこは けが みじかいです。'] }
+  { id:'b4t20', diff:'easy', level:'Básico 4', pt:'O gato tem pelo curto.', accept:['ねこは けが みじかいです。'] },
+  // ---- Básico 4 — 〜すぎる ----
+  { id:'b4s1', diff:'med', level:'Básico 4', pt:'Esta bolsa é cara demais, então não vou comprar.', accept:['このかばんは たかすぎますから、かいません。','この かばんは たかすぎますから、かいません。'] },
+  { id:'b4s2', diff:'hard', level:'Básico 4', pt:'Esta camisa é grande demais. Tem uma menor?', accept:['この シャツは おおきすぎます。もっと ちいさいのが ありますか。'] },
+  { id:'b4s3', diff:'easy', level:'Básico 4', pt:'Aquela criança é agitada demais, hein.', accept:['あの こどもは げんきすぎますね。'] },
+  { id:'b4s4', diff:'med', level:'Básico 4', pt:'Ontem bebi demais com os amigos.', accept:['きのう ともだちと のみすぎました。'] },
+  { id:'b4s5', diff:'med', level:'Básico 4', pt:'Trabalhei demais e fiquei cansado.', accept:['はたらきすぎて、つかれました。'] },
+  { id:'b4s6', diff:'easy', level:'Básico 4', pt:'Hoje está frio demais.', accept:['きょうは さむすぎます。'] },
+  { id:'b4s7', diff:'med', level:'Básico 4', pt:'Comi demais e estou com dor de barriga.', accept:['たべすぎて、おなかが いたいです。'] },
+  { id:'b4s8', diff:'easy', level:'Básico 4', pt:'Este problema é difícil demais.', accept:['この もんだいは むずかしすぎます。'] },
+  { id:'b4s9', diff:'easy', level:'Básico 4', pt:'Esta calça é comprida demais.', accept:['この ズボンは ながすぎます。'] },
+  { id:'b4s10', diff:'med', level:'Básico 4', pt:'Meu irmão joga video game demais.', accept:['あには ゲームを しすぎます。','あには ゲームを しすぎますね。'] },
+  { id:'b4s11', diff:'easy', level:'Básico 4', pt:'Este quarto é silencioso demais.', accept:['この へやは しずかすぎます。'] }
 ];

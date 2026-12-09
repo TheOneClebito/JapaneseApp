@@ -164,5 +164,18 @@ window.GAP_DATA = [
   { lv:4, s:['あなたは 漢字が ', 'ですか。'], ans:'ならいたい', also:[], opts:['ならいたい', 'ならうたい', 'ならたい', 'ならいほしい'], pt:'Você quer aprender kanji?', note:'ならいます → ならい + たい.' },
   { lv:4, s:['エルザさんは 目', ' あおいです。'], ans:'が', also:[], opts:['が', 'は', 'を', 'の'], pt:'A Elsa tem olhos azuis.', note:'Pessoa は, parte do corpo が, adjetivo.' },
   { lv:4, s:['私は あたまが ', 'です。'], ans:'いたい', also:[], opts:['いたい', 'ほしい', 'ながい', 'たかい'], pt:'Estou com dor de cabeça.', note:'いたい = dolorido.' },
-  { lv:4, s:['休みが ', 'です。'], ans:'ほしい', also:[], opts:['ほしい', 'したい', 'たべたい', 'いきたい'], pt:'Quero férias.', note:'Querer uma COISA → ほしい; querer FAZER → 〜たい.' }
+  { lv:4, s:['休みが ', 'です。'], ans:'ほしい', also:[], opts:['ほしい', 'したい', 'たべたい', 'いきたい'], pt:'Quero férias.', note:'Querer uma COISA → ほしい; querer FAZER → 〜たい.' },
+  // ---- Básico 4: 〜すぎる ----
+  { lv:4, s:['このかばんは ', 'から、買いません。'], ans:'高すぎます', also:['たかすぎます'], opts:['高すぎます', '高いすぎます', '高くすぎます', '高すぎです'], pt:'Esta bolsa é cara demais, então não vou comprar.', note:'Adjetivo い: tira o い → 高 + すぎます.' },
+  { lv:4, s:['このシャツは ', '。もっと 小さいのが ありますか。'], ans:'大きすぎます', also:['おおきすぎます'], opts:['大きすぎます', '大きいすぎます', '大きくすぎます', '大きすぎでした'], pt:'Esta camisa é grande demais. Tem uma menor?', note:'大きい → 大き + すぎます.' },
+  { lv:4, s:['あの子どもは ', 'ね。'], ans:'げんきすぎます', also:[], opts:['げんきすぎます', 'げんきなすぎます', 'げんきにすぎます', 'げんきくすぎます'], pt:'Aquela criança é agitada demais, hein.', note:'Adjetivo な: tira o な → げんき + すぎます.' },
+  { lv:4, s:['きのう ともだちと ', '。'], ans:'のみすぎました', also:['飲みすぎました'], opts:['のみすぎました', 'のむすぎました', 'のんですぎました', 'のみすぎます'], pt:'Ontem bebi demais com os amigos.', note:'のみます → のみ + すぎました (ontem → passado).' },
+  { lv:4, s:['', '、つかれました。'], ans:'はたらきすぎて', also:[], opts:['はたらきすぎて', 'はたらくすぎて', 'はたらきすぎました', 'はたらいてすぎて'], pt:'Trabalhei demais e fiquei cansado.', note:'すぎて = "…demais, e por isso…".' },
+  { lv:4, s:['きょうは ', '。'], ans:'さむすぎます', also:[], opts:['さむすぎます', 'さむいすぎます', 'さむくすぎます', 'さむすぎ'], pt:'Hoje está frio demais.', note:'さむい → さむ + すぎます.' },
+  { lv:4, s:['ばんごはんを ', '、おなかが いたいです。'], ans:'たべすぎて', also:[], opts:['たべすぎて', 'たべるすぎて', 'たべてすぎて', 'たべすぎます'], pt:'Comi demais no jantar e estou com dor de barriga.', note:'たべます → たべ + すぎて (causa).' },
+  { lv:4, s:['この もんだいは ', '。'], ans:'むずかしすぎます', also:[], opts:['むずかしすぎます', 'むずかしいすぎます', 'むずかしくすぎます', 'むずかしなすぎます'], pt:'Este problema é difícil demais.', note:'むずかしい → むずかし + すぎます.' },
+  { lv:4, s:['この へやは ', '。'], ans:'しずかすぎます', also:[], opts:['しずかすぎます', 'しずかなすぎます', 'しずかいすぎます', 'しずかですぎます'], pt:'Este quarto é silencioso demais.', note:'しずかな → しずか + すぎます.' },
+  { lv:4, s:['あには ゲームを ', '。'], ans:'しすぎます', also:[], opts:['しすぎます', 'するすぎます', 'してすぎます', 'すぎします'], pt:'Meu irmão joga video game demais.', note:'します → し + すぎます.' },
+  { lv:4, s:['この ズボンは ', '。'], ans:'ながすぎます', also:['長すぎます'], opts:['ながすぎます', 'ながいすぎます', 'ながくすぎます', 'ながすぎました'], pt:'Esta calça é comprida demais.', note:'ながい → なが + すぎます.' },
+  { lv:4, s:['この しごとは きゅうりょうが ', 'ですね。'], ans:'よすぎる', also:[], opts:['よすぎる', 'いいすぎる', 'いすぎる', 'よくすぎる'], pt:'O salário deste trabalho é bom demais, hein.', note:'Exceção: いい → よすぎる.' }
 ];

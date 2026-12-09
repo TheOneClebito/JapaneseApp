@@ -497,5 +497,19 @@ window.VOCAB_DECKS = [
     { jp:'たんき', mean:'período curto (短期)', ex:'たんきの りょこうです。', exTr:'É uma viagem curta.' },
     { jp:'こうこうせい', mean:'estudante do ensino médio (高校生)', ex:'いもうとは こうこうせいです。', exTr:'Minha irmã é do ensino médio.' },
     { jp:'こうそく', mean:'alta velocidade (高速)', ex:'こうそくどうろで いきます。', exTr:'Vou pela rodovia.' }
+  ]},
+  { id:'b4-l3', name:'Básico 4 — 〜すぎる (demais)', cards:[
+    { jp:'〜すぎる', mean:'demais, em excesso', ex:'たかすぎます。', exTr:'É caro demais.' },
+    { jp:'シャツ', mean:'camisa', ex:'この シャツは おおきすぎます。', exTr:'Esta camisa é grande demais.' },
+    { jp:'もっと', mean:'mais (ainda mais)', ex:'もっと ちいさいのが ありますか。', exTr:'Tem uma menor?' },
+    { jp:'ちいさいの', mean:'um(a) menor, o pequeno (の = "o/a")', ex:'もっと ちいさいのが ありますか。', exTr:'Tem um menor?' },
+    { jp:'つかれる', mean:'cansar, ficar cansado', ex:'はたらきすぎて、つかれました。', exTr:'Trabalhei demais e fiquei cansado.' },
+    { jp:'のみすぎる', mean:'beber demais', ex:'きのう のみすぎました。', exTr:'Ontem bebi demais.' },
+    { jp:'たべすぎる', mean:'comer demais', ex:'たべすぎて、おなかが いたいです。', exTr:'Comi demais e estou com dor de barriga.' },
+    { jp:'はたらきすぎる', mean:'trabalhar demais', ex:'ちちは はたらきすぎます。', exTr:'Meu pai trabalha demais.' },
+    { jp:'おなか', mean:'barriga', ex:'おなかが いたいです。', exTr:'Estou com dor de barriga.' },
+    { jp:'ズボン', mean:'calça', ex:'この ズボンは ながすぎます。', exTr:'Esta calça é comprida demais.' },
+    { jp:'もんだい', mean:'problema, questão', ex:'この もんだいは むずかしすぎます。', exTr:'Este problema é difícil demais.' },
+    { jp:'しずか（な）', mean:'silencioso, tranquilo', ex:'この へやは しずかすぎます。', exTr:'Este quarto é silencioso demais.' }
   ]}
 ];

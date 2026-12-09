@@ -98,5 +98,9 @@ window.KANJI_SENTENCES = [
   { s:'ねこは {毛|け}が [短|みじか]いです。', pt:'O gato tem pelo curto.' },
   { s:'しごとは [短|たん]{時|じ}間です。', pt:'O trabalho é de pouco tempo.' },
   { s:'あには せが [高|たか]いです。', pt:'Meu irmão é alto.' },
-  { s:'いもうとは [高|こう]{校|こう}生です。', pt:'Minha irmã é estudante do ensino médio.' }
+  { s:'いもうとは [高|こう]{校|こう}生です。', pt:'Minha irmã é estudante do ensino médio.' },
+  // ---- Básico 4: 〜すぎる ----
+  { s:'このかばんは [高|たか]すぎますから、{買|か}いません。', pt:'Esta bolsa é cara demais, então não vou comprar.' },
+  { s:'この ズボンは [長|なが]すぎます。', pt:'Esta calça é comprida demais.' },
+  { s:'この スカートは [短|みじか]すぎます。', pt:'Esta saia é curta demais.' }
 ];

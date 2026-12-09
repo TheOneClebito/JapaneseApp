@@ -216,7 +216,8 @@ const Q = {
   verbForm(v, form) {
     const k = v.kana, stem = k.slice(0, -1), iRow = I_ROW[k.slice(-1)] || '';
     const TAI = { tai: 'たい (quero)', takunai: 'たくない (não quero)', takatta: 'たかった (queria)', takunakatta: 'たくなかった (não queria)' };
-    const F = TAI[form] ? [TAI[form], x => taiForm(x, form)] : { te: ['て', teForm], nai: ['ない', naiForm], ta: ['た (passado)', taForm], masu: ['ます', masuForm] }[form];
+    TAI.sugi = 'すぎる (… demais)';
+    const F = form === 'sugi' ? [TAI.sugi, x => masuForm(x).slice(0, -2) + 'すぎる'] : TAI[form] ? [TAI[form], x => taiForm(x, form)] : { te: ['て', teForm], nai: ['ない', naiForm], ta: ['た (passado)', taForm], masu: ['ます', masuForm] }[form];
     const ok = F[1](v);
     let wrong = [];
     if (form === 'te' || form === 'ta') {
@@ -229,6 +230,9 @@ const Q = {
       wrong = [stem + 'ない', stem + 'らない', stem + 'わない', stem + iRow + 'ない', k + 'ない'];
       if (k.endsWith('くる')) wrong.push(k.slice(0, -2) + 'きない', k.slice(0, -2) + 'くない');
       if (k.endsWith('する')) wrong.push(k.slice(0, -2) + 'さない', k.slice(0, -2) + 'すない');
+    } else if (form === 'sugi') {
+      const st = masuForm(v).slice(0, -2);
+      wrong = [k + 'すぎる', stem + 'すぎる', teForm(v) + 'すぎる', st + 'たい', stem + 'い' + 'すぎる'];
     } else if (TAI[form]) {
       const ends = ['たい', 'たくない', 'たかった', 'たくなかった'], mine = ok.slice(masuForm(v).length - 2);
       const st = masuForm(v).slice(0, -2);
@@ -251,12 +255,13 @@ const Q = {
     };
   },
   adjForm(a, form) {
-    const F = { neg: 'negativo (não é…)', past: 'passado (era…)', pastneg: 'passado negativo (não era…)', te: 'ligação て (…e…)' };
+    const F = { neg: 'negativo (não é…)', past: 'passado (era…)', pastneg: 'passado negativo (não era…)', te: 'ligação て (…e…)', sugi: 'すぎる (… demais)' };
     const ok = conjAdj(a, form);
     const fake = { ...a, type: a.type === 'i' ? 'na' : 'i', irr: false };
     const wrong = [conjAdj(fake, form), ...Object.keys(F).filter(f => f !== form).map(f => conjAdj(a, f))];
     if (a.type === 'i') wrong.push(a.kana + 'じゃない', a.kana + 'くない');
-    if (a.irr) wrong.push('いくない', 'いかった');
+    if (a.irr) wrong.push('いくない', 'いかった', 'いいすぎる', 'いすぎる');
+    if (form === 'sugi') wrong.push(a.kana + 'すぎる', a.kana + (a.type === 'na' ? 'なすぎる' : 'くすぎる'));
     const dict = a.type === 'na' ? a.kana + '（な）' : a.kana;
     return {
       key: 'a' + form + ':' + a.kana, cat: 'adj', strict: true, ask: `Adjetivo na forma: ${F[form]}`,
@@ -384,9 +389,9 @@ const Q = {
 function conjAdj(adj, form) {
   if (adj.type === 'i') {
     const base = adj.irr ? 'よ' : adj.kana.slice(0, -1);
-    return base + { neg: 'くない', past: 'かった', pastneg: 'くなかった', te: 'くて' }[form];
+    return base + { neg: 'くない', past: 'かった', pastneg: 'くなかった', te: 'くて', sugi: 'すぎる' }[form];
   }
-  return adj.kana + { neg: 'じゃない', past: 'だった', pastneg: 'じゃなかった', te: 'で' }[form];
+  return adj.kana + { neg: 'じゃない', past: 'だった', pastneg: 'じゃなかった', te: 'で', sugi: 'すぎる' }[form];
 }
 
 // ---------- Escolha adaptativa (evitando repetição) ----------
@@ -445,9 +450,10 @@ function catBuilders(cat) {
       add(V.length > 1, .4, () => Q.vocabRev(adaptivePick(V, v => 'vr:' + v.jp)), 1); break; }
     case 'verb': { // ます = Básico 2 · て/ない/た = Básico 3
       const vs = allVerbs(); if (vs.length < 3) break;
-      [['masu', 1.5, 2], ['te', 3, 3], ['nai', 2.5, 3], ['ta', 2, 3], ['tai', 1.5, 4], ['takunai', 1, 4], ['takatta', 1, 4], ['takunakatta', 1, 4]].forEach(([f, w, lv]) =>
+      [['masu', 1.5, 2], ['te', 3, 3], ['nai', 2.5, 3], ['ta', 2, 3], ['tai', 1.5, 4], ['takunai', 1, 4], ['takatta', 1, 4], ['takunakatta', 1, 4], ['sugi', 1.2, 4]].forEach(([f, w, lv]) =>
         add(lvOk(lv), w, () => Q.verbForm(adaptivePick(vs, v => 'v' + f + ':' + v.kana), f), 1)); break; }
-    case 'adj': add(lvOk(2) && allAdj().length > 2, 1, () => { const f = pick(['neg', 'past', 'pastneg', 'te']); return Q.adjForm(adaptivePick(allAdj(), a => 'a' + f + ':' + a.kana), f); }, 1); break;
+    case 'adj': add(lvOk(2) && allAdj().length > 2, 1, () => { const f = pick(['neg', 'past', 'pastneg', 'te']); return Q.adjForm(adaptivePick(allAdj(), a => 'a' + f + ':' + a.kana), f); }, 1);
+      add(lvOk(4) && allAdj().length > 2, .5, () => Q.adjForm(adaptivePick(allAdj(), a => 'asugi:' + a.kana), 'sugi'), 1); break;
     case 'part': add(lvOk(2) && allParts().length > 2, 1, () => Q.particle(adaptivePick(allParts(), p => 'pa:' + p.s.join('_')))); break;
     case 'count': add(lvOk(2) && allCounters().length > 1, 1, () => Q.counter(adaptivePick(allCounters(), c => 'ct:' + c.key), rint(1, 10)), 1); break;
     case 'sent': { const S = poolSents(), Wr = poolWriting(), VE = poolVocab().filter(v => v.ex && v.exTr);

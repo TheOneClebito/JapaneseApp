@@ -260,6 +260,22 @@ window.GRAMMAR_NOTES = [
     { ex:['子どもの とき、やさいが 食べたくなかったです。', 'kodomo no toki, yasai ga tabetakunakatta desu.', 'Quando criança, eu não queria comer vegetais.'] },
     { tbl:[['quero…', 'use', 'exemplo'], ['uma COISA', '〜が <b>ほしい</b>', '本が ほしいです (quero um livro)'], ['FAZER algo', 'verbo + <b>たい</b>', '本が かきたいです (quero escrever um livro)']] },
   ]},
+  { id:'b4-sugiru', level:4, title:'〜すぎる — demais, em excesso', sub:'高すぎる · げんきすぎる · 飲みすぎる', blocks:[
+    { p:'<b>すぎる</b> = passar do ponto. Indica que algo é <b>demais</b> — quase sempre em sentido ruim (problema, reclamação, motivo pra não fazer algo).' },
+    { tbl:[['tipo', 'como formar', 'exemplos'],
+           ['adjetivo い', 'tira o <b>い</b> + すぎる', '高い → 高<b>すぎる</b> · 大きい → 大き<b>すぎる</b>'],
+           ['adjetivo な', 'tira o <b>な</b> + すぎる', 'げんきな → げんき<b>すぎる</b> · しずかな → しずか<b>すぎる</b>'],
+           ['verbo', 'forma ます, tira <b>ます</b> + すぎる', '飲みます → 飲み<b>すぎる</b> · はたらきます → はたらき<b>すぎる</b>']] },
+    { tip:'Exceção: <b>いい</b> → <b>よすぎる</b> (nunca いすぎる).' },
+    { p:'すぎる conjuga como verbo do grupo る: <b>すぎます</b> (é demais) · <b>すぎました</b> (foi demais) · <b>すぎて</b> (…demais, e por isso…).' },
+    { ex:['このかばんは 高すぎますから、買いません。', 'kono kaban wa takasugimasu kara, kaimasen.', 'Esta bolsa é cara demais, então não vou comprar.'] },
+    { ex:['このシャツは 大きすぎます。もっと 小さいのが ありますか。', 'kono shatsu wa ookisugimasu. motto chiisai no ga arimasu ka.', 'Esta camisa é grande demais. Tem uma menor?'] },
+    { ex:['あの子どもは げんきすぎますね。', 'ano kodomo wa genkisugimasu ne.', 'Aquela criança é agitada demais, hein.'] },
+    { ex:['きのう ともだちと 飲みすぎました。', 'kinou tomodachi to nomisugimashita.', 'Ontem bebi demais com os amigos.'] },
+    { ex:['はたらきすぎて、つかれました。', 'hatarakisugite, tsukaremashita.', 'Trabalhei demais e fiquei cansado.'] },
+    { tip:'Cuidado pra não misturar: <b>高いすぎる</b> ✗ (sobrou o い) · <b>げんきなすぎる</b> ✗ (sobrou o な) · <b>飲むすぎる</b> ✗ (tem que ser a base da forma ます: 飲<b>み</b>).' },
+    { tbl:[['quero dizer…', 'use'], ['muito (neutro, elogio)', 'とても 高いです'], ['demais (excesso, problema)', '高すぎます']] },
+  ]},
 ];
 
 // ---------- renderização (usada pelos dois apps) ----------
