@@ -511,5 +511,28 @@ window.VOCAB_DECKS = [
     { jp:'ズボン', mean:'calça', ex:'この ズボンは ながすぎます。', exTr:'Esta calça é comprida demais.' },
     { jp:'もんだい', mean:'problema, questão', ex:'この もんだいは むずかしすぎます。', exTr:'Este problema é difícil demais.' },
     { jp:'しずか（な）', mean:'silencioso, tranquilo', ex:'この へやは しずかすぎます。', exTr:'Este quarto é silencioso demais.' }
+  ]},
+  { id:'b4-l3-kanji', name:'Básico 4 — Kanji 安低暗多少', cards:[
+    { jp:'ひくい', mean:'baixo — altura (低い)', ex:'こばやしさんは せが ひくいです。', exTr:'O Kobayashi é baixo.' },
+    { jp:'くらい', mean:'escuro (暗い)', ex:'へやが くらいです。', exTr:'O quarto está escuro.' },
+    { jp:'おおい', mean:'muito, numeroso (多い)', ex:'この みちは くるまが おおいです。', exTr:'Esta rua tem muitos carros.' },
+    { jp:'すくない', mean:'pouco — adjetivo (少ない)', ex:'やすい みせが すくないです。', exTr:'Há poucas lojas baratas.' },
+    { jp:'やすうり', mean:'liquidação (安売り)', ex:'デパートで やすうりが あります。', exTr:'Tem liquidação na loja de departamentos.' },
+    { jp:'あんしん', mean:'tranquilidade; 〜する ficar despreocupado (安心)', ex:'あんしんして ください。', exTr:'Fique tranquilo.' },
+    { jp:'やすもの', mean:'coisa barata (安物)', ex:'これは やすものです。', exTr:'Isto é coisa barata.' },
+    { jp:'ていか', mean:'queda; 〜する cair, baixar (低下)', ex:'きおんが ていかしました。', exTr:'A temperatura caiu.' },
+    { jp:'ていおん', mean:'temperatura baixa (低温)', ex:'ていおんで ほぞんして ください。', exTr:'Conserve em temperatura baixa.' },
+    { jp:'あんき', mean:'memorização; 〜する decorar (暗記)', ex:'じゅうななページを あんきして ください。', exTr:'Decore a página 17.' },
+    { jp:'たすう', mean:'maioria, grande número (多数)', ex:'たすうの ひとが きました。', exTr:'Veio um grande número de pessoas.' },
+    { jp:'たしょう', mean:'mais ou menos, um tanto (多少)', ex:'たしょう にほんごが わかります。', exTr:'Entendo um pouco de japonês.' },
+    { jp:'しょうねん', mean:'menino, garoto (少年)', ex:'あの しょうねんは あしが ながいです。', exTr:'Aquele menino tem pernas compridas.' },
+    { jp:'しょうじょ', mean:'menina, garota (少女)', ex:'あの しょうじょは がくせいです。', exTr:'Aquela menina é estudante.' },
+    { jp:'ちょうじょ', mean:'filha mais velha (長女)', ex:'ちょうじょは よんさいです。', exTr:'A filha mais velha tem quatro anos.' },
+    { jp:'がくちょう', mean:'reitor (学長)', ex:'やすださんは だいがくの がくちょうです。', exTr:'O Yasuda é o reitor da universidade.' },
+    { jp:'このへん', mean:'por aqui, esta região', ex:'このへんに ぎんこうが ありますか。', exTr:'Tem banco por aqui?' },
+    { jp:'たんぶん', mean:'frase curta (短文)', ex:'たんぶんを かいて ください。', exTr:'Escreva uma frase curta.' },
+    { jp:'ふるほん', mean:'livro usado (古本)', ex:'ふるほんは やすいです。', exTr:'Livros usados são baratos.' },
+    { jp:'こうざん', mean:'montanha alta (高山)', ex:'こうざんは さむいです。', exTr:'Montanhas altas são frias.' },
+    { jp:'さい', mean:'anos de idade (〜歳)', ex:'むすこは ろくさいです。', exTr:'Meu filho tem seis anos.' }
   ]}
 ];

@@ -90,5 +90,11 @@ window.KANJI_DEX = [
   { c:'古', on:['コ'], kun:['ふる(い)'], mean:'velho, antigo', week:11, level:4 },
   { c:'長', on:['チョウ'], kun:['なが(い)'], mean:'longo, comprido; chefe', week:11, level:4 },
   { c:'短', on:['タン'], kun:['みじか(い)'], mean:'curto', week:11, level:4 },
-  { c:'高', on:['コウ'], kun:['たか(い)'], mean:'alto, caro', week:11, level:4 }
+  { c:'高', on:['コウ'], kun:['たか(い)'], mean:'alto, caro', week:11, level:4 },
+  // ---- Básico 4 (漢字 81–85) ----
+  { c:'安', on:['アン'], kun:['やす(い)'], mean:'barato; seguro, tranquilo', week:12, level:4 },
+  { c:'低', on:['テイ'], kun:['ひく(い)'], mean:'baixo', week:12, level:4 },
+  { c:'暗', on:['アン'], kun:['くら(い)'], mean:'escuro', week:12, level:4 },
+  { c:'多', on:['タ'], kun:['おお(い)'], mean:'muito, numeroso', week:12, level:4 },
+  { c:'少', on:['ショウ'], kun:['すく(ない)','すこ(し)'], mean:'pouco', week:12, level:4 }
 ];

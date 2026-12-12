@@ -276,6 +276,21 @@ window.GRAMMAR_NOTES = [
     { tip:'Cuidado pra não misturar: <b>高いすぎる</b> ✗ (sobrou o い) · <b>げんきなすぎる</b> ✗ (sobrou o な) · <b>飲むすぎる</b> ✗ (tem que ser a base da forma ます: 飲<b>み</b>).' },
     { tbl:[['quero dizer…', 'use'], ['muito (neutro, elogio)', 'とても 高いです'], ['demais (excesso, problema)', '高すぎます']] },
   ]},
+  { id:'b4-opostos', level:4, title:'Adjetivos opostos — 安い · 低い · 暗い · 多い · 少ない', sub:'やすい×たかい · ひくい×たかい · おおい×すくない', blocks:[
+    { tbl:[['adjetivo', 'oposto', 'cuidado'],
+           ['安い やすい (barato)', '高い たかい (caro)', 'preço'],
+           ['低い ひくい (baixo)', '高い たかい (alto)', 'altura — せが ひくい = pessoa baixa'],
+           ['暗い くらい (escuro)', '明るい あかるい (claro)', ''],
+           ['多い おおい (muitos)', '少ない すくない (poucos)', 'quantidade, não tamanho'],
+           ['大きい おおきい (grande)', '小さい ちいさい (pequeno)', 'tamanho'],
+           ['長い ながい (comprido)', '短い みじかい (curto)', '']] },
+    { tip:'<b>高い</b> tem dois opostos: preço → <b>安い</b>; altura → <b>低い</b>. Nunca 「ねだんが ひくい」 pra dizer barato no dia a dia — use <b>やすい</b>.' },
+    { p:'<b>おおい / すくない</b> quase sempre vêm no fim, com が: 「車<b>が</b> 多いです」. Antes de substantivo soa estranho (多い人 ✗) — use <b>たくさんの</b>: 「たくさんの 人」.' },
+    { p:'<b>すくない</b> é adjetivo (fecha a frase). <b>すこし</b> é advérbio (vem antes do verbo ou adjetivo): 「日本語が <b>すこし</b> わかります」.' },
+    { ex:['このへんは 安い みせが 少ないです。', 'kono hen wa yasui mise ga sukunai desu.', 'Por aqui há poucas lojas baratas.'] },
+    { ex:['小林さんは せが 低くて、足が 短いです。', 'kobayashi-san wa se ga hikukute, ashi ga mijikai desu.', 'O Kobayashi é baixo e tem pernas curtas.'] },
+    { ex:['先月は 雨が 多かったです。', 'sengetsu wa ame ga ookatta desu.', 'Mês passado choveu muito.'] },
+  ]},
 ];
 
 // ---------- renderização (usada pelos dois apps) ----------

@@ -275,5 +275,37 @@ window.KANJI_WORDS = [
   // 高 (Básico 4)
   { w:'高い', read:'たかい', mean:'alto, caro' },
   { w:'高{校|こう}生', read:'こうこうせい', mean:'estudante do ensino médio' },
-  { w:'高{速|そく}', read:'こうそく', mean:'alta velocidade' }
+  { w:'高{速|そく}', read:'こうそく', mean:'alta velocidade' },
+  // 安 (Básico 4)
+  { w:'安い', read:'やすい', mean:'barato' },
+  { w:'安{売|う}り', read:'やすうり', mean:'liquidação' },
+  { w:'安{全|ぜん}', read:'あんぜん', mean:'seguro (sem perigo)' },
+  { w:'安{心|しん}', read:'あんしん', mean:'tranquilidade (〜する: ficar despreocupado)' },
+  { w:'安物', read:'やすもの', mean:'coisa barata, de má qualidade' },
+  { w:'安田', read:'やすだ', mean:'Yasuda (sobrenome)' },
+  // 低 (Básico 4)
+  { w:'低い', read:'ひくい', mean:'baixo (altura)' },
+  { w:'低下', read:'ていか', mean:'queda, baixa (〜する: cair, baixar)' },
+  { w:'低{温|おん}', read:'ていおん', mean:'temperatura baixa' },
+  // 暗 (Básico 4)
+  { w:'暗い', read:'くらい', mean:'escuro' },
+  { w:'暗{記|き}', read:'あんき', mean:'memorização (〜する: decorar)' },
+  // 多 (Básico 4)
+  { w:'多い', read:'おおい', mean:'muito, numeroso' },
+  { w:'多{数|すう}', read:'たすう', mean:'maioria, grande número' },
+  { w:'多少', read:'たしょう', mean:'mais ou menos, um tanto' },
+  // 少 (Básico 4)
+  { w:'少ない', read:'すくない', mean:'pouco (adjetivo)' },
+  { w:'少し', read:'すこし', mean:'um pouco (advérbio)' },
+  { w:'少年', read:'しょうねん', mean:'menino, garoto' },
+  { w:'少女', read:'しょうじょ', mean:'menina, garota' },
+  // 長 (Básico 4)
+  { w:'長女', read:'ちょうじょ', mean:'filha mais velha' },
+  { w:'学長', read:'がくちょう', mean:'reitor (de universidade)' },
+  // 短 (Básico 4)
+  { w:'短文', read:'たんぶん', mean:'frase curta' },
+  // 古 (Básico 4)
+  { w:'古本', read:'ふるほん', mean:'livro usado' },
+  // 高 (Básico 4)
+  { w:'高山', read:'こうざん', mean:'montanha alta' }
 ];

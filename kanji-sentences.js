@@ -102,5 +102,25 @@ window.KANJI_SENTENCES = [
   // ---- Básico 4: 〜すぎる ----
   { s:'このかばんは [高|たか]すぎますから、{買|か}いません。', pt:'Esta bolsa é cara demais, então não vou comprar.' },
   { s:'この ズボンは [長|なが]すぎます。', pt:'Esta calça é comprida demais.' },
-  { s:'この スカートは [短|みじか]すぎます。', pt:'Esta saia é curta demais.' }
+  { s:'この スカートは [短|みじか]すぎます。', pt:'Esta saia é curta demais.' },
+  // ---- Básico 4: 安低暗多少 ----
+  { s:'このへんは [安|やす]い みせが 少ないです。', pt:'Por aqui há poucas lojas baratas.' },
+  { s:'このへんは 安い みせが [少|すく]ないです。', pt:'Por aqui há poucas lojas baratas.' },
+  { s:'小林さんは せが [低|ひく]くて、足が 短いです。', pt:'O Kobayashi é baixo e tem pernas curtas.' },
+  { s:'十七ページを [暗|あん]{記|き}して ください。', pt:'Decore a página dezessete, por favor.' },
+  { s:'この みちは 車が [多|おお]いです。', pt:'Esta rua tem muitos carros.' },
+  { s:'私の [長男|ちょうなん]は 六{歳|さい}で、長女は 四{歳|さい}です。', pt:'Meu filho mais velho tem seis anos e minha filha mais velha, quatro.' },
+  { s:'私の 長男は 六{歳|さい}で、[長女|ちょうじょ]は 四{歳|さい}です。', pt:'Meu filho mais velho tem seis anos e minha filha mais velha, quatro.' },
+  { s:'もう [少|すこ]し 長くて 安い かさは ありませんか。', pt:'Não tem um guarda-chuva um pouco mais comprido e barato?' },
+  { s:'[安田|やすだ]さんは 大学の 学長です。', pt:'O Yasuda é o reitor da universidade.' },
+  { s:'安田さんは 大学の [学長|がくちょう]です。', pt:'O Yasuda é o reitor da universidade.' },
+  { s:'この へやは 古いですから、[安|やす]いです。', pt:'Este quarto é velho, por isso é barato.' },
+  { s:'先月は 雨が [多|おお]かったです。', pt:'Mês passado choveu muito.' },
+  { s:'あの [少年|しょうねん]は 手と 足が 長いです。', pt:'Aquele menino tem braços e pernas compridos.' },
+  { s:'へやが [暗|くら]いですから、でんきを つけましょう。', pt:'O quarto está escuro, vamos acender a luz.' },
+  { s:'ここは [安|あん]{全|ぜん}です。', pt:'Aqui é seguro.' },
+  { s:'デパートで [安|やす]{売|う}りが あります。', pt:'Tem liquidação na loja de departamentos.' },
+  { s:'あの [少女|しょうじょ]は 学生です。', pt:'Aquela menina é estudante.' },
+  { s:'[多少|たしょう] 日本{語|ご}が わかります。', pt:'Entendo um pouco de japonês.' },
+  { s:'[古本|ふるほん]は 安いです。', pt:'Livros usados são baratos.' }
 ];

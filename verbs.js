@@ -57,5 +57,12 @@ window.VERBS_DATA = [
   { jp:'直す', kana:'なおす', romaji:'naosu', meaning:'consertar / corrigir', type:'godan' },
   { jp:'迎える', kana:'むかえる', romaji:'mukaeru', meaning:'ir buscar / receber (alguém)', type:'ichidan' },
   { jp:'修理する', kana:'しゅうりする', romaji:'shuurisuru', meaning:'consertar (reparar)', type:'irregular' },
-  { jp:'連れて行く', kana:'つれていく', romaji:'tsureteiku', meaning:'levar (uma pessoa)', type:'irregular' }
+  { jp:'連れて行く', kana:'つれていく', romaji:'tsureteiku', meaning:'levar (uma pessoa)', type:'irregular' },
+  // ---- Básico 4 (tabela たい) ----
+  { jp:'歩く', kana:'あるく', romaji:'aruku', meaning:'andar, caminhar', type:'godan' },
+  { jp:'いる', kana:'いる', romaji:'iru', meaning:'estar, haver (pessoas/animais)', type:'ichidan' },
+  { jp:'会う', kana:'あう', romaji:'au', meaning:'encontrar (alguém)', type:'godan' },
+  { jp:'弾く', kana:'ひく', romaji:'hiku', meaning:'tocar (instrumento)', type:'godan' },
+  { jp:'学ぶ', kana:'まなぶ', romaji:'manabu', meaning:'aprender', type:'godan' },
+  { jp:'休む', kana:'やすむ', romaji:'yasumu', meaning:'descansar, faltar', type:'godan' }
 ];

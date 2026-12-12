@@ -177,5 +177,16 @@ window.GAP_DATA = [
   { lv:4, s:['この へやは ', '。'], ans:'しずかすぎます', also:[], opts:['しずかすぎます', 'しずかなすぎます', 'しずかいすぎます', 'しずかですぎます'], pt:'Este quarto é silencioso demais.', note:'しずかな → しずか + すぎます.' },
   { lv:4, s:['あには ゲームを ', '。'], ans:'しすぎます', also:[], opts:['しすぎます', 'するすぎます', 'してすぎます', 'すぎします'], pt:'Meu irmão joga video game demais.', note:'します → し + すぎます.' },
   { lv:4, s:['この ズボンは ', '。'], ans:'ながすぎます', also:['長すぎます'], opts:['ながすぎます', 'ながいすぎます', 'ながくすぎます', 'ながすぎました'], pt:'Esta calça é comprida demais.', note:'ながい → なが + すぎます.' },
-  { lv:4, s:['この しごとは きゅうりょうが ', 'ですね。'], ans:'よすぎる', also:[], opts:['よすぎる', 'いいすぎる', 'いすぎる', 'よくすぎる'], pt:'O salário deste trabalho é bom demais, hein.', note:'Exceção: いい → よすぎる.' }
+  { lv:4, s:['この しごとは きゅうりょうが ', 'ですね。'], ans:'よすぎる', also:[], opts:['よすぎる', 'いいすぎる', 'いすぎる', 'よくすぎる'], pt:'O salário deste trabalho é bom demais, hein.', note:'Exceção: いい → よすぎる.' },
+  // ---- Básico 4: 安低暗多少 ----
+  { lv:4, s:['この みちは 車が ', 'です。'], ans:'おおい', also:['多い'], opts:['おおい', 'おおきい', 'たかい', 'ながい'], pt:'Esta rua tem muitos carros.', note:'おおい (多い) = muitos (quantidade). おおきい (大きい) = grande (tamanho).' },
+  { lv:4, s:['このへんは 安い みせが ', 'です。'], ans:'すくない', also:['少ない'], opts:['すくない', 'すこし', 'ちいさい', 'ひくい'], pt:'Por aqui há poucas lojas baratas.', note:'すくない é adjetivo (fecha a frase com です). すこし é advérbio (vai antes do verbo).' },
+  { lv:4, s:['にほんごが ', 'わかります。'], ans:'すこし', also:['少し'], opts:['すこし', 'すくない', 'すくなく', 'おおい'], pt:'Entendo um pouco de japonês.', note:'すこし (少し) = um pouco — advérbio, antes do verbo.' },
+  { lv:4, s:['小林さんは せが ', '、足が 短いです。'], ans:'ひくくて', also:['低くて'], opts:['ひくくて', 'ひくいて', 'ひくいで', 'みじかくて'], pt:'O Kobayashi é baixo e tem pernas curtas.', note:'い → くて pra ligar: ひくい → ひくくて. Altura de pessoa = せが ひくい (não みじかい).' },
+  { lv:4, s:['もう 少し 長くて ', 'かさは ありませんか。'], ans:'やすい', also:['安い'], opts:['やすい', 'ひくい', 'すくない', 'やすくて'], pt:'Não tem um guarda-chuva um pouco mais comprido e barato?', note:'Preço baixo = やすい. ひくい é só pra altura.' },
+  { lv:4, s:['先月は 雨が ', 'です。'], ans:'おおかった', also:['多かった'], opts:['おおかった', 'おおいでした', 'おおくかった', 'おおきかった'], pt:'Mês passado choveu muito.', note:'Passado do adjetivo い: い → かった. Nunca 〜いでした.' },
+  { lv:4, s:['へやが ', 'ですから、でんきを つけましょう。'], ans:'くらい', also:['暗い'], opts:['くらい', 'あかるい', 'ひくい', 'くろい'], pt:'O quarto está escuro, vamos acender a luz.', note:'くらい (暗い) = escuro. O oposto é あかるい (明るい).' },
+  { lv:4, s:['十七ページを ', 'して ください。'], ans:'あんき', also:['暗記'], opts:['あんき', 'あんしん', 'あんぜん', 'くらい'], pt:'Decore a página dezessete, por favor.', note:'あんき (暗記) する = decorar, memorizar.' },
+  { lv:4, s:['ここは ', 'ですから、あんしんして ください。'], ans:'あんぜん', also:['安全'], opts:['あんぜん', 'あんしん', 'あんき', 'やすい'], pt:'Aqui é seguro, fique tranquilo.', note:'あんぜん (安全) = seguro. あんしん (安心) = tranquilidade.' },
+  { lv:4, s:['この へやは 古いですから、', 'です。'], ans:'やすい', also:['安い'], opts:['やすい', 'たかい', 'あたらしい', 'ひくい'], pt:'Este quarto é velho, por isso é barato.', note:'Velho → barato. O contrário de やすい é たかい.' }
 ];

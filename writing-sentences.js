@@ -314,5 +314,18 @@ window.WRITING = [
   { id:'b4s8', diff:'easy', level:'Básico 4', pt:'Este problema é difícil demais.', accept:['この もんだいは むずかしすぎます。'] },
   { id:'b4s9', diff:'easy', level:'Básico 4', pt:'Esta calça é comprida demais.', accept:['この ズボンは ながすぎます。'] },
   { id:'b4s10', diff:'med', level:'Básico 4', pt:'Meu irmão joga video game demais.', accept:['あには ゲームを しすぎます。','あには ゲームを しすぎますね。'] },
-  { id:'b4s11', diff:'easy', level:'Básico 4', pt:'Este quarto é silencioso demais.', accept:['この へやは しずかすぎます。'] }
+  { id:'b4s11', diff:'easy', level:'Básico 4', pt:'Este quarto é silencioso demais.', accept:['この へやは しずかすぎます。'] },
+  // ---- Básico 4 — kanji 安低暗多少 ----
+  { id:'b4a1', diff:'med', level:'Básico 4', pt:'Por aqui há poucas lojas baratas.', accept:['このへんは やすい みせが すくないです。','この へんは やすい みせが すくないです。'] },
+  { id:'b4a2', diff:'easy', level:'Básico 4', pt:'Esta rua tem muitos carros.', accept:['この みちは くるまが おおいです。'] },
+  { id:'b4a3', diff:'med', level:'Básico 4', pt:'Decore a página 17, por favor.', accept:['じゅうななページを あんきして ください。'] },
+  { id:'b4a4', diff:'easy', level:'Básico 4', pt:'O quarto está escuro.', accept:['へやが くらいです。','へやは くらいです。'] },
+  { id:'b4a5', diff:'med', level:'Básico 4', pt:'O Kobayashi é baixo e tem pernas curtas.', accept:['こばやしさんは せが ひくくて、あしが みじかいです。'] },
+  { id:'b4a6', diff:'hard', level:'Básico 4', pt:'Não tem um guarda-chuva um pouco mais comprido e barato?', accept:['もう すこし ながくて やすい かさは ありませんか。'] },
+  { id:'b4a7', diff:'med', level:'Básico 4', pt:'Este quarto é velho, por isso é barato.', accept:['この へやは ふるいですから、やすいです。'] },
+  { id:'b4a8', diff:'easy', level:'Básico 4', pt:'Mês passado choveu muito.', accept:['せんげつは あめが おおかったです。'] },
+  { id:'b4a9', diff:'med', level:'Básico 4', pt:'Aquele menino tem braços e pernas compridos.', accept:['あの しょうねんは てと あしが ながいです。'] },
+  { id:'b4a10', diff:'easy', level:'Básico 4', pt:'Aqui é seguro.', accept:['ここは あんぜんです。'] },
+  { id:'b4a11', diff:'easy', level:'Básico 4', pt:'Entendo um pouco de japonês.', accept:['にほんごが すこし わかります。','すこし にほんごが わかります。'] },
+  { id:'b4a12', diff:'med', level:'Básico 4', pt:'Meu filho mais velho tem seis anos.', accept:['わたしの ちょうなんは ろくさいです。'] }
 ];
