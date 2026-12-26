@@ -1,5 +1,5 @@
 // Service worker — cache-first offline para o app funcionar sem internet.
-const CACHE = 'jpstudy-v55';
+const CACHE = 'jpstudy-v56';
 const ASSETS = [
   './',
   './index.html',
