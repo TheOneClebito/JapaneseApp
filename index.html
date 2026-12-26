@@ -323,6 +323,7 @@
 <script src="./vocab-decks.js"></script>
 <script src="./tatoeba-sentences.js"></script>
 <script src="./reading-texts.js"></script>
+<script src="./tadoku-books.js"></script>
 <script src="./writing-sentences.js"></script>
 <script src="./jp-dict.js"></script>
 <script src="./verbs.js"></script>
@@ -1609,20 +1610,59 @@ function attachTapLookup(el){
   }, true);
 }
 
+// ----- Estante Tadoku: links para os livros grátis (abrem no leitor do site) -----
+function renderTadoku(){
+  const el=$('#tadoku-list'); if(!el) return;
+  const books = window.TADOKU_BOOKS || [];
+  const done = state.profile.tadoku || (state.profile.tadoku={});
+  const n = books.filter(b=>done[b.id]).length;
+  const next = books.find(b=>!done[b.id]);
+  el.innerHTML = `
+    <h2 class="sec-title">Livrinhos Tadoku ${n}/${books.length}</h2>
+    <div class="hint" style="text-align:left;margin-bottom:10px">Leia sem dicionário: olhe o desenho, pule o que não souber e siga em frente. Se estiver chato, troque de livro. Precisa de internet.</div>` +
+    [0,1].map(lv=>`<div class="hint" style="text-align:left;margin:12px 0 6px"><b>Nível ${lv}</b></div>` +
+      books.filter(b=>b.lv===lv).map(b=>`
+      <div class="deck" style="flex-wrap:wrap;gap:8px${done[b.id]?';opacity:.6':''}">
+        <div style="flex:1 1 100%"><h3>${done[b.id]?'✅ ':(b===next?'👉 ':'')}${esc(b.jp)}</h3><div class="meta">${esc(b.pt)}${b.audio?' · 🔊 tem áudio':''}<br>${esc(b.sub)}</div></div>
+        <a class="btn sec" style="width:auto;text-decoration:none" target="_blank" rel="noopener" href="https://tadoku.org/japanese/book/${b.id}/#bd-look-inside">Ler</a>
+        <button class="btn sec" style="width:auto" data-td="${b.id}">${done[b.id]?'Desmarcar':'Já li (+30 XP)'}</button>
+      </div>`).join('')).join('') +
+    `<div class="hint" style="text-align:left;margin-top:10px">Livros de NPO多言語多読 (<a href="https://tadoku.org/japanese/" target="_blank" rel="noopener" style="color:inherit">tadoku.org</a>), CC BY-NC-ND 4.0.</div>`;
+  el.querySelectorAll('[data-td]').forEach(b=> b.onclick=()=>{
+    const id=b.dataset.td, paid = state.profile.tadokuXP || (state.profile.tadokuXP={});
+    if(done[id]){ delete done[id]; }
+    else {
+      done[id]=dayKey(new Date());
+      if(!paid[id]){ paid[id]=true; awardXP('reading',30); track('read'); sfx('levelup'); toast('Livro lido! +30 XP'); }
+    }
+    save(); renderTadoku();
+  });
+}
+
 let readState = { id:null, furi:true };
 function renderReadDrill(){
   const body=$('#drill-body');
   const list = window.READINGS || [];
   if(!readState.id){
     body.innerHTML = `
-      <h2 class="sec-title">Leitura 📖</h2>
+      <h2 class="sec-title">Biblioteca 📚</h2>
+      <div id="tadoku-list"></div>
+      <h2 class="sec-title">Textos do curso 📖</h2>
       <div class="hint" style="text-align:left;margin-bottom:10px">Escolha um texto. Dá para ligar/desligar o furigana (leitura sobre o kanji).</div>
       <div id="read-list"></div>`;
+    renderTadoku();
+    const ever = state.profile.readEver || (state.profile.readEver={});
     $('#read-list').innerHTML = list.map(r=>`
-      <div class="deck" data-r="${esc(r.id)}">
-        <div><h3>${furi(r.title,false)}</h3><div class="meta">${esc(r.sub||'')}${r.level?' · '+esc(r.level):''}</div></div>
+      <div class="deck" data-r="${esc(r.id)}"${ever[r.id]?' style="opacity:.6"':''}>
+        <div><h3>${ever[r.id]?'✅ ':''}${furi(r.title,false)}</h3><div class="meta">${esc(r.sub||'')}${r.level?' · '+esc(r.level):''}</div></div>
+        <button class="btn sec" style="width:auto;margin-left:auto;margin-right:8px;padding-left:12px;padding-right:12px" data-rm="${esc(r.id)}" aria-label="${ever[r.id]?'Desmarcar lido':'Marcar como lido'}">${ever[r.id]?'↩':'✓'}</button>
         <button class="btn sec" style="width:auto">Ler</button>
       </div>`).join('') || '<div class="empty">Sem textos ainda.</div>';
+    $('#read-list').querySelectorAll('[data-rm]').forEach(b=> b.onclick=(e)=>{
+      e.stopPropagation(); const id=b.dataset.rm;
+      if(ever[id]) delete ever[id]; else ever[id]=dayKey(new Date());
+      save(); const y=window.scrollY; renderReadDrill(); window.scrollTo(0,y);
+    });
     $('#read-list').querySelectorAll('[data-r]').forEach(el=> el.onclick=()=>{ readState.id=el.dataset.r; renderReadDrill(); });
     return;
   }
@@ -1671,6 +1711,7 @@ function renderReadDrill(){
     if(rd.day!==dk){ rd.day=dk; rd.ids={}; }
     const first = !rd.ids[r.id];
     rd.ids[r.id]=true;
+    (state.profile.readEver || (state.profile.readEver={}))[r.id]=dk;
     // XP proporcional ao tamanho do texto (1ª leitura do dia); reler dá pouco
     const xp = first ? Math.min(120, 8*r.lines.length) : 5;
     awardXP('reading', xp); track('read'); sfx('levelup');
