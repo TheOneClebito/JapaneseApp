@@ -1617,23 +1617,27 @@ function renderTadoku(){
   const done = state.profile.tadoku || (state.profile.tadoku={});
   const n = books.filter(b=>done[b.id]).length;
   const next = books.find(b=>!done[b.id]);
-  el.innerHTML = `
+  const card = b=>`
+      <div class="deck" style="flex-wrap:wrap;gap:8px${done[b.id]?';opacity:.6':''}">
+        <div style="flex:1 1 100%"><h3>${done[b.id]?'✅ ':(b===next?'👉 ':'')}${esc(b.jp)}</h3><div class="meta">${esc(b.pt)}${b.audio?' · 🔊 tem áudio':''}<br>${esc(b.sub)}</div></div>
+        <a class="btn sec" style="width:auto;text-decoration:none" target="_blank" rel="noopener" href="${b.url||`https://tadoku.org/japanese/book/${b.id}/#bd-look-inside`}">Ler</a>
+        ${b.guide?`<a class="btn sec" style="width:auto;text-decoration:none" target="_blank" rel="noopener" href="${b.guide}">Palavras</a>`:''}
+        <button class="btn sec" style="width:auto" data-td="${b.id}">${done[b.id]?'Desmarcar':`Já li (+${b.xp||30} XP)`}</button>
+      </div>`;
+  const manga = window.MANGA_BOOKS || [];
+  el.innerHTML = (manga.length ? `
+    <h2 class="sec-title">Mangá ${manga.filter(b=>done[b.id]).length}/${manga.length}</h2>` + manga.map(card).join('') : '') + `
     <h2 class="sec-title">Livrinhos Tadoku ${n}/${books.length}</h2>
     <div class="hint" style="text-align:left;margin-bottom:10px">Leia sem dicionário: olhe o desenho, pule o que não souber e siga em frente. Se estiver chato, troque de livro. Precisa de internet.</div>` +
     [0,1].map(lv=>`<div class="hint" style="text-align:left;margin:12px 0 6px"><b>Nível ${lv}</b></div>` +
-      books.filter(b=>b.lv===lv).map(b=>`
-      <div class="deck" style="flex-wrap:wrap;gap:8px${done[b.id]?';opacity:.6':''}">
-        <div style="flex:1 1 100%"><h3>${done[b.id]?'✅ ':(b===next?'👉 ':'')}${esc(b.jp)}</h3><div class="meta">${esc(b.pt)}${b.audio?' · 🔊 tem áudio':''}<br>${esc(b.sub)}</div></div>
-        <a class="btn sec" style="width:auto;text-decoration:none" target="_blank" rel="noopener" href="https://tadoku.org/japanese/book/${b.id}/#bd-look-inside">Ler</a>
-        <button class="btn sec" style="width:auto" data-td="${b.id}">${done[b.id]?'Desmarcar':'Já li (+30 XP)'}</button>
-      </div>`).join('')).join('') +
+      books.filter(b=>b.lv===lv).map(card).join('')).join('') +
     `<div class="hint" style="text-align:left;margin-top:10px">Livros de NPO多言語多読 (<a href="https://tadoku.org/japanese/" target="_blank" rel="noopener" style="color:inherit">tadoku.org</a>), CC BY-NC-ND 4.0.</div>`;
   el.querySelectorAll('[data-td]').forEach(b=> b.onclick=()=>{
     const id=b.dataset.td, paid = state.profile.tadokuXP || (state.profile.tadokuXP={});
     if(done[id]){ delete done[id]; }
     else {
       done[id]=dayKey(new Date());
-      if(!paid[id]){ paid[id]=true; awardXP('reading',30); track('read'); sfx('levelup'); toast('Livro lido! +30 XP'); }
+      if(!paid[id]){ const xp=((manga.find(m=>m.id===id)||{}).xp)||30; paid[id]=true; awardXP('reading',xp); track('read'); sfx('levelup'); toast('Livro lido! +'+xp+' XP'); }
     }
     save(); renderTadoku();
   });

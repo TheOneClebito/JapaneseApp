@@ -19,3 +19,10 @@ window.TADOKU_BOOKS = [
   { id:48395, lv:1, jp:'おばあちゃんがいない', pt:'A vovó sumiu', sub:'A Chihiro acorda da soneca e a avó não está em casa.', audio:true },
   { id:64329, lv:1, jp:'金の斧銀の斧', pt:'O machado de ouro e o de prata', sub:'A fábula de Esopo do lenhador e da deusa do lago.', audio:true },
 ];
+
+// Mangás para iniciantes: também só LINKS (direitos dos autores).
+window.MANGA_BOOKS = [
+  { id:'ch1', jp:'Crystal Hunters 1', pt:'Livro 1, versão fácil', sub:'Fantasia e aventura, com menos de 90 palavras diferentes. Abre no Pixiv (precisa de login).',
+    url:'https://www.pixiv.net/en/artworks/80075613',
+    guide:'https://crystalhuntersmanga.com/wp-content/uploads/2026/02/japanese-learning-guide-book-1-v15.pdf', xp:100 },
+];
