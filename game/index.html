@@ -112,6 +112,26 @@ body.touch #touch { display: block; }
 .hwbox > div { background: #fffaf0; border-radius: 12px; border: 3px solid #3a2a1a; }
 .brow { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
 .brow.col { flex-direction: column; }
+/* histórias em quadrinhos (mesmos dados do app: ../stories.js) */
+.cmx { display: flex; flex-direction: column; gap: 10px; max-width: 520px; margin: 0 auto; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.cmx-p { position: relative; aspect-ratio: 3/4; border-radius: 10px; overflow: hidden; background: #2c2450; }
+.cmx-p img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cmx-bs { position: absolute; inset: 0; padding: 9px; display: flex; flex-direction: column; align-items: flex-start; gap: 13px; pointer-events: none; }
+.cmx-b { position: relative; pointer-events: auto; word-break: keep-all; overflow-wrap: anywhere; background: #fff; color: #17182b; border: 2px solid #17182b; border-radius: 18px; padding: 6px 10px; font-family: var(--jp); font-size: 15.5px; line-height: 1.75; font-weight: 600; cursor: pointer; text-align: center; }
+.cmx-b.nofuri { line-height: 1.45; }
+.cmx-b.loud { border-width: 3px; font-size: 17.5px; font-weight: 800; }
+.cmx-b.cap { background: #fff6d6; border-radius: 4px; font-weight: 500; text-align: left; font-size: 14.5px; }
+.cmx-b.r { align-self: flex-end; } .cmx-b.c { align-self: center; }
+.cmx-b rt { font-size: 9px; color: #5a4bd6; font-weight: 500; opacity: 1; }
+.cmx-b .tail { position: absolute; bottom: -9px; width: 14px; height: 14px; background: inherit; border: solid #17182b; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.cmx-b.l .tail { left: 24px; } .cmx-b.r .tail { right: 24px; } .cmx-b.c .tail { left: calc(50% - 7px); }
+.cmx-tr { display: none; font-size: 13px; line-height: 1.35; font-weight: 500; color: #4a4d6b; border-top: 1px solid #d9dbea; margin-top: 5px; padding-top: 5px; }
+.cmx-b.open .cmx-tr { display: block; }
+.cmx-say { background: none; border: none; font-size: 16px; padding: 4px 8px; }
+.cmx-b .jw:active { background: rgba(124,108,255,.35); }
+.cmx-word { position: sticky; bottom: 0; z-index: 5; max-width: 520px; margin: 8px auto 0; background: #17182b; border: 2px solid var(--gold); border-radius: 12px; padding: 8px 12px; }
+.cmx-word:empty { display: none; }
+.lib-cover { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; flex: none; }
 .dexsum { text-align: center; margin-bottom: 8px; }
 .dexgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; }
 .dexc { background: #2c2450; border: 2px solid #4a3e7a; border-radius: 10px; display: flex; flex-direction: column; align-items: center; padding: 4px; min-height: 64px; justify-content: center; }
@@ -348,6 +368,8 @@ details.gn[open] summary { border-bottom: 2px solid #4a3e7a; }
 <script src="../kanji-sentences.js"></script>
 <script src="../writing-sentences.js"></script>
 <script src="../reading-texts.js"></script>
+<script src="../stories.js"></script>
+<script src="../jp-dict.js"></script>
 <script src="../tatoeba-sentences.js"></script>
 <script src="js/util.js"></script>
 <script src="js/data.js"></script>

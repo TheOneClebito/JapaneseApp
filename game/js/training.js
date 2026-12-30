@@ -39,6 +39,41 @@ function panelQuestion(box, q, onNext, nextLabel = 'Próxima ▸') {
   });
 }
 
+// ---------- Quadrinhos: significado ao toque ----------
+const storyDone = id => {
+  if ((G.save.storyDone || {})[id]) return true;
+  try { return !!JSON.parse(localStorage.getItem('jpstudy.v1')).profile.readEver[id]; } catch (e) { return false; } // lida no app de estudo (só consulta)
+};
+let _tapDict = null;
+function tapDict() {
+  if (_tapDict) return _tapDict;
+  const D = Object.create(null), J = window.JP_DICT || {};
+  const add = (k, v) => { k = String(k).replace(/（.+?）/g, '').replace(/^〜/, ''); if (k && v && !(k in D)) D[k] = v; };
+  'は が を に へ と も の で から まで や ね よ か'.split(' ').forEach(p => add(p, J[p]));   // partículas primeiro
+  (window.STORIES || []).forEach(t => { t.cast.forEach(c => add(c[0], c[1])); t.vocab.forEach(v => add(v.jp, v.pt)); for (const k in t.gloss || {}) add(k, t.gloss[k]); });
+  allVocab().forEach(c => add(c.jp, c.mean));
+  (window.KANJI_DEX || []).forEach(k => add(k.c, k.mean));
+  for (const k in J) add(k, J[k]);
+  return (_tapDict = D);
+}
+function tapWords(raw, furi) {
+  const D = tapDict(), span = (w, m, html, r) => `<span class="jw" data-w="${esc(w)}"${r ? ` data-r="${esc(r)}"` : ''} data-m="${esc(m)}">${html}</span>`;
+  const plain = s => {
+    let o = '';
+    for (let i = 0; i < s.length;) {
+      let w = ''; for (let L = Math.min(10, s.length - i); L > 0; L--) if (D[s.substr(i, L)]) { w = s.substr(i, L); break; }
+      if (w) { o += span(w, D[w], esc(w)); i += w.length; } else o += esc(s[i++]);
+    }
+    return o;
+  };
+  return String(raw).split(/(\{[^|}]+\|[^}]+\})/).map(p => {
+    const m = p.match(/^\{([^|}]+)\|([^}]+)\}$/); if (!m) return plain(p);
+    const mean = D[m[1]] || D[m[2]] || [...m[1]].map(c => D[c]).filter(Boolean).join(' + ');
+    const html = furi ? `<ruby>${esc(m[1])}<rt>${esc(m[2])}</rt></ruby>` : esc(m[1]);
+    return mean ? span(m[1], mean, html, m[2]) : html;
+  }).join('');
+}
+
 const DOJO_CATS = ['b3', 'gap', 'vocab', 'kanji', 'word', 'verb', 'adj', 'part', 'count', 'sent', 'order', 'listen', 'read', 'write'];
 const DOJO_LEN = { write: 5, order: 6 };
 Object.assign(UI, {
@@ -50,6 +85,7 @@ Object.assign(UI, {
       <p class="jp">どうじょうへ ようこそ！ たくさん れんしゅうしましょう。</p>
       <p class="dim">Treinos <b>sem tempo</b>, com a resposta explicada no fim de cada pergunta. Cada acerto dá 円 e XP pro kotodama da frente (★ = seu recorde).</p>
       <button class="btn sec rv-open" id="dj-rev">📘 Revisão — explicações (sem exercícios)</button>
+      ${(window.STORIES || []).length ? '<button class="btn sec rv-open" id="dj-st">💬 Histórias em quadrinhos</button>' : ''}
       <div class="lvbar"><span>Responder:</span><button class="lvchip ${G.save.opts.answer !== 'type' ? 'on' : ''}" data-ans="mc">🔘 Escolher</button><button class="lvchip ${G.save.opts.answer === 'type' ? 'on' : ''}" data-ans="type">⌨️ Escrever</button></div>
       ${G.save.opts.answer === 'type' ? '<p class="dim" style="margin:2px 0 4px">Modo escrever: você digita a leitura, a palavra ou a frase inteira (romaji ou kana). Kanji, Palavras, Vocabulário e Frases só sorteiam perguntas de digitar.</p>' : ''}
       <div class="lvbar"><span>Níveis:</span>${LEVELS.map(n => `<button class="lvchip ${lvOk(n) ? 'on' : ''}" data-lv="${n}">${lvOk(n) ? '☑' : '☐'} Básico ${n}</button>`).join('')}</div>
@@ -59,6 +95,7 @@ Object.assign(UI, {
       { onClose: () => Music.play(W.map.music) });
     $$('.dojo-b', b).forEach(x => x.onclick = () => { sfx('confirm'); this.runDrill(x.dataset.c); });
     $('#dj-rev', b).onclick = () => { sfx('confirm'); this.openReview(true); };
+    const dst = $('#dj-st', b); if (dst) dst.onclick = () => { sfx('confirm'); this.openStories(true); };
     $$('[data-ans]', b).forEach(x => x.onclick = () => { G.save.opts.answer = x.dataset.ans; sfx('select'); saveGame(); this.openDojo(); });
     // marcar/desmarcar níveis: os treinos passam a sortear só conteúdo desses níveis
     $$('.lvchip[data-lv]', b).forEach(x => x.onclick = () => {
@@ -120,15 +157,61 @@ Object.assign(UI, {
     const bk = $('#rv-back', b); if (bk) bk.onclick = () => { sfx('cancel'); this.openDojo(); };
   },
 
+  // ----- Histórias em quadrinhos (../stories.js, as mesmas do app de estudo) -----
+  openStories(fromDojo) {
+    const list = window.STORIES || [], opts = { wide: true, onClose: fromDojo ? () => Music.play(W.map.music) : null };
+    const b = this.panel('💬 Histórias em quadrinhos', `
+      <p class="dim">Só com palavras e kanji que você já viu em aula. Primeira leitura dá 円 e XP!</p>
+      <div class="plist">${list.map((t, k) => `<button class="prow lib" data-k="${k}"><img class="lib-cover" src="../${t.dir + t.cover}" alt="">
+        <span class="pinfo"><b class="jp">${storyDone(t.id) ? '✅ ' : ''}${jpHTML(t.title)}</b><small class="dim">${esc(t.pt)} · ${esc(t.level)}</small></span></button>`).join('')}</div>
+      ${fromDojo ? '<div class="brow"><button class="btn sec" id="st-dojo">↩ Voltar ao Dojo</button></div>' : ''}`, opts);
+    $$('.prow.lib', b).forEach(x => x.onclick = () => { sfx('confirm'); this.readComic(list[+x.dataset.k], fromDojo); });
+    const bk = $('#st-dojo', b); if (bk) bk.onclick = () => { sfx('cancel'); this.openDojo(); };
+  },
+  readComic(t, fromDojo) {
+    const furi = G.save.opts.comicFuri !== false, done = G.save.storyDone || (G.save.storyDone = {});
+    const bub = l => { const cap = l.who === 'cap'; return `<div class="cmx-b ${cap ? 'cap' : l.t || 'c'}${l.loud ? ' loud' : ''}${furi ? '' : ' nofuri'}" style="max-width:${l.w}%" data-say="${esc(markupKana(l.jp))}">${tapWords(l.jp, furi)}<div class="cmx-tr">${esc(l.pt)} <button class="cmx-say" aria-label="Ouvir">🔊</button></div>${cap ? '' : '<i class="tail"></i>'}</div>`; };
+    const b = this.panel(`<span class="jp">${jpHTML(t.title)}</span>`, `
+      <div class="lvbar"><button class="lvchip" id="cm-back">↩ Histórias</button><button class="lvchip ${furi ? 'on' : ''}" id="cm-furi">あ furigana</button></div>
+      <p class="dim">Toque numa <b>palavra</b> pra ver o significado, ou no <b>balão</b> pra ver a tradução e ouvir.</p>
+      <div class="cmx">${t.panels.map(p => `<div class="cmx-p"><img src="../${t.dir + p.img}" alt="${esc(p.alt)}" decoding="async"><div class="cmx-bs">${p.b.map(bub).join('')}</div></div>`).join('')}</div>
+      <h4>Perguntas</h4>
+      ${t.questions.map((q, i) => `<div class="opt"><span class="jp">${i + 1}. ${esc(q.q)}</span><button class="lvchip cm-ans">ver resposta</button><small class="jp" style="display:none">${esc(q.a)}</small></div>`).join('')}
+      <div class="brow"><button class="btn" id="cm-done">${done[t.id] ? '✅ Já li' : '✅ Já li (prêmio!)'}</button></div>
+      <div class="cmx-word"></div>`, { wide: true, onClose: fromDojo ? () => Music.play(W.map.music) : null });
+    const word = $('.cmx-word', b);
+    $('#cm-back', b).onclick = () => { sfx('cancel'); this.openStories(fromDojo); };
+    $('#cm-furi', b).onclick = () => { G.save.opts.comicFuri = !furi; saveGame(); const y = b.scrollTop; this.readComic(t, fromDojo); $('#panel .pbody').scrollTop = y; };
+    $$('.cm-ans', b).forEach(x => x.onclick = () => { x.style.display = 'none'; x.nextElementSibling.style.display = ''; });
+    $$('.cmx-b', b).forEach(x => x.onclick = e => {
+      const w = e.target.closest('.jw');
+      if (e.target.closest('.cmx-say')) { if (!G.save.opts.voice) toast('A voz está desligada nas Opções'); speak(x.dataset.say); return; }
+      if (w) { word.innerHTML = `<b class="jp">${esc(w.dataset.w)}</b>${w.dataset.r ? ` <span class="jp">(${esc(w.dataset.r)})</span>` : ''} — ${esc(w.dataset.m)}`; return; }
+      word.innerHTML = '';
+      const was = x.classList.contains('open'); $$('.cmx-b.open', b).forEach(o => o.classList.remove('open')); if (!was) x.classList.add('open');
+    });
+    $('#cm-done', b).onclick = () => {
+      const first = !done[t.id]; done[t.id] = true;
+      if (first) {
+        G.save.money += 80; const xpMsg = rewardLead(t.xp); sfx('coin'); saveGame(); refreshHUD();
+        const r = this.panel('💬 História completa!', `<div class="center dojo-res"><div class="big">🎉</div><p class="jp">よく よみました！</p><p>💰 +80円</p><p>${xpMsg}</p></div>
+          <div class="brow"><button class="btn" id="cm-list">💬 Histórias</button></div>`, { onClose: fromDojo ? () => Music.play(W.map.music) : null });
+        $('#cm-list', r).onclick = () => { sfx('confirm'); this.openStories(fromDojo); };
+      } else { sfx('confirm'); this.openStories(fromDojo); }
+    };
+  },
+
   // ----- Biblioteca -----
   openLibrary() {
     const list = window.READINGS || [], done = G.save.readDone || (G.save.readDone = {});
     const b = this.panel('としょかん · Biblioteca', `
       <p class="jp">しずかに よんで くださいね。</p>
       <p class="dim">Leia as histórias do app (frase por frase, com botões de romaji e tradução) e responda 3 perguntas no fim. Primeira leitura de cada história dá um prêmio!</p>
+      ${(window.STORIES || []).length ? '<button class="btn sec rv-open" id="lb-st">💬 Histórias em quadrinhos</button>' : ''}
       <div class="plist">${list.map((r, k) => `<button class="prow lib" data-k="${k}"><span class="lib-ic">${done[r.id] ? '✅' : '📖'}</span>
         <span class="pinfo"><b class="jp">${esc(r.title)}</b><small class="dim">${esc(r.sub || '')} · ${esc(r.level || '')} · ${r.lines.length} frases</small></span></button>`).join('') || '<p class="dim">Nenhuma história no app ainda.</p>'}</div>`);
     $$('.prow.lib', b).forEach(x => x.onclick = () => { sfx('confirm'); this.readStory(list[+x.dataset.k]); });
+    const lst = $('#lb-st', b); if (lst) lst.onclick = () => { sfx('confirm'); this.openStories(); };
   },
   readStory(r) {
     this.close();

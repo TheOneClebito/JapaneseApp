@@ -1551,7 +1551,7 @@ function buildDict(){
     if(m){ add(m[1], v.pt); base=v.jp.replace(/（.+?）/,''); }
     add(base.replace(/…$/,''), v.pt);
   }));
-  (window.STORIES||[]).forEach(t=>{ t.cast.forEach(c=>add(c[0],c[1])); t.vocab.forEach(v=>add(v.jp.replace(/（.+?）/,''), v.pt)); });
+  (window.STORIES||[]).forEach(t=>{ t.cast.forEach(c=>add(c[0],c[1])); t.vocab.forEach(v=>add(v.jp.replace(/（.+?）/,''), v.pt)); for(const k in t.gloss||{}) add(k,t.gloss[k]); });
   const JD = window.JP_DICT || {}; // dicionário base (preenche o que faltar)
   for(const k in JD) add(k, JD[k]);
   return D;

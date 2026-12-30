@@ -15,13 +15,18 @@ window.STORIES = [
       { jp:'〜すぎます', pt:'… demais' }, { jp:'〜からです', pt:'é porque…' },
       { jp:'はなしたくない', pt:'não quero contar / falar' }, { jp:'つぎの 日', pt:'no dia seguinte' },
     ],
+    // só para o toque na palavra (formas conjugadas)
+    gloss:{ 'お金':'dinheiro', 'お茶':'chá', 'うり':'venda (安うり = liquidação)', 'たべたい':'quero comer', 'のみたい':'quero beber', 'たべすぎます':'come demais',
+      'はなしたくない':'não quero contar / falar', 'すみません':'desculpa', 'いいえ':'não', 'はい':'sim', 'うるさすぎます':'é barulhento demais', 'しずかすぎます':'é quieto demais',
+      'すぎます':'… demais', 'しずかな':'quieto, silencioso (antes de substantivo)', 'さんぽします':'passeia, caminha', 'きました':'veio', 'こんにちは':'oi, boa tarde', 'かわいい':'fofo',
+      'きょう':'hoje', 'でも':'mas', 'です':'é / está (educado)', 'ですか':'é…? (pergunta)', 'ですね':'é…, né', 'え':'hein?', 'あ':'ah', 'えーと':'hmm, deixa eu ver', 'さん':'(tratamento educado depois do nome)' },
     panels:[
       { img:'01.webp', alt:'Leo passeia pela cidade e vê uma loja', b:[
         { who:'cap', w:92, jp:'きょうは {休|やす}みの {日|ひ}です。レオさんは まちを さんぽします。', pt:'Hoje é dia de folga. Leo passeia pela cidade.' },
         { who:'レオ', w:64, t:'l', jp:'あ、{安|やす}うりです！', pt:'Ah, uma liquidação!' } ] },
       { img:'02.webp', alt:'Leo fala com o dono da loja', b:[
-        { who:'レオ', w:70, t:'l', jp:'ペットが ほしいです。でも、お{金|かね}が {少|すく}ないです。', pt:'Eu quero um bicho de estimação. Mas tenho pouco dinheiro.' },
-        { who:'おみせの {人|ひと}', w:59, t:'r', jp:'お{金|かね}が {少|すく}ないですか。えーと…', pt:'Pouco dinheiro? Hmm…' } ] },
+        { who:'レオ', w:70, t:'l', jp:'ペットが ほしいです。でも、{お金|おかね}が {少|すく}ないです。', pt:'Eu quero um bicho de estimação. Mas tenho pouco dinheiro.' },
+        { who:'おみせの {人|ひと}', w:59, t:'r', jp:'{お金|おかね}が {少|すく}ないですか。えーと…', pt:'Pouco dinheiro? Hmm…' } ] },
       { img:'03.webp', alt:'O dono mostra um papagaio', b:[
         { who:'おみせの {人|ひと}', w:67, t:'r', jp:'この オウムは {百円|ひゃくえん}です。', pt:'Este papagaio custa 100 ienes.' },
         { who:'レオ', w:62, t:'l', jp:'え？ {百円|ひゃくえん}？ {安|やす}すぎます！', pt:'Hein? 100 ienes? É barato demais!' } ] },
@@ -35,7 +40,7 @@ window.STORIES = [
         { who:'ピコ', w:73, t:'r', loud:true, jp:'せまいです！ {暗|くら}いです！ {古|ふる}いです！', pt:'É apertado! É escuro! É velho!' },
         { who:'レオ', w:56, t:'l', jp:'すみません…', pt:'Desculpa…' } ] },
       { img:'07.webp', alt:'Pico come sem parar', b:[
-        { who:'ピコ', w:75, t:'r', jp:'ケーキが たべたいです。{肉|にく}も たべたいです。お{茶|ちゃ}も のみたいです。', pt:'Quero comer bolo. Quero comer carne também. E quero beber chá.' },
+        { who:'ピコ', w:75, t:'r', jp:'ケーキが たべたいです。{肉|にく}も たべたいです。{お茶|おちゃ}も のみたいです。', pt:'Quero comer bolo. Quero comer carne também. E quero beber chá.' },
         { who:'レオ', w:58, t:'l', jp:'ピコさん、たべすぎます！', pt:'Pico, você come demais!' } ] },
       { img:'08.webp', alt:'À noite, Leo conta um segredo', b:[
         { who:'レオ', w:80, t:'l', jp:'{私|わたし}は ミナさんが {好|す}きです。でも、ミナさんに はなしたくないです。', pt:'Eu gosto da Mina. Mas não quero contar para ela.' },

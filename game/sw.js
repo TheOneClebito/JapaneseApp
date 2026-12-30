@@ -1,5 +1,5 @@
 // Service worker do jogo — funciona offline e se atualiza sozinho.
-const CACHE = 'kotodama-v19';
+const CACHE = 'kotodama-v20';
 const CHARS = ['Boy', 'Child', 'Hunter', 'Master', 'Monk', 'NinjaBlue', 'OldMan', 'OldWoman', 'Princess', 'Samurai', 'Villager2', 'Woman',
   'NinjaRed', 'NinjaGreen', 'FighterWhite', 'Villager', 'Villager3', 'Villager4', 'Noble', 'Monk2', 'Tengu', 'SamuraiBlue', 'Shaman', 'NinjaMasked', 'OldMan2', 'Inspector', 'Cat', 'CatBlack'];
 const FX = ['Flam', 'Water', 'Plant', 'Rock', 'Thunder', 'Spark', 'CutX', 'Shield'];
@@ -11,7 +11,7 @@ const ASSETS = [
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   '../hanzi-writer.min.js', '../kanji-strokes.js', '../kanji-list.js', '../kanji-words.js',
   '../vocab-decks.js', '../verbs.js', '../drills-data.js', '../grammar-notes.js', '../kanji-sentences.js', '../writing-sentences.js',
-  '../reading-texts.js', '../tatoeba-sentences.js', '../fonts/pressstart.woff2',
+  '../reading-texts.js', '../stories.js', '../jp-dict.js', '../tatoeba-sentences.js', '../fonts/pressstart.woff2',
   ...TILES.map(t => `./assets/tiles/${t}.png`),
   ...CHARS.flatMap(c => [`./assets/chars/${c}/SpriteSheet.png`, `./assets/chars/${c}/Faceset.png`]),
   ...FX.map(f => `./assets/fx/${f}.png`),
@@ -28,7 +28,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
-  e.respondWith(caches.open(CACHE).then(cache => cache.match(e.request).then(cached => {
+  e.respondWith(caches.open(url.pathname.includes('/stories/') ? 'jpstories' : CACHE).then(cache => cache.match(e.request).then(cached => {
     const net = fetch(e.request).then(res => { if (res && res.status === 200) cache.put(e.request, res.clone()); return res; }).catch(() => cached);
     return cached || net;
   })));

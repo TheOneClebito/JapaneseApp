@@ -1,5 +1,5 @@
 // Service worker — cache-first offline para o app funcionar sem internet.
-const CACHE = 'jpstudy-v57';
+const CACHE = 'jpstudy-v58';
 // Quadros das histórias: cache próprio, que sobrevive às trocas de versão do app.
 const STORY_CACHE = 'jpstories';
 const ASSETS = [
