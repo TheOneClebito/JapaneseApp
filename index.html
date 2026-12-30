@@ -239,7 +239,7 @@
   .cmx-p img{width:100%; height:100%; object-fit:cover; display:block;}
   .cmx-bs{position:absolute; inset:0; padding:10px; display:flex; flex-direction:column; align-items:flex-start; gap:13px; pointer-events:none;}
   .cmx-b{position:relative; pointer-events:auto; word-break:keep-all; overflow-wrap:anywhere; background:#fff; color:#17182b; border:2px solid #17182b; border-radius:18px; padding:7px 11px; font-size:16px; line-height:1.75; font-weight:600; cursor:pointer; text-align:center;}
-  .cmx-b.nofuri{line-height:1.45;}
+  .cmx-b .nw{white-space:nowrap;} .cmx-b rt.kn{display:none;} .cmx-b.open rt.kn, .cmx-b .jpw.show rt.kn{display:revert;} /* leitura só no toque */
   .cmx-b.loud{border-width:3px; font-size:18px; font-weight:800;}
   .cmx-b.cap{background:#fff6d6; border-radius:4px; font-weight:500; text-align:left; font-size:15px;}
   .cmx-b.r{align-self:flex-end;} .cmx-b.c{align-self:center;}
@@ -1585,7 +1585,7 @@ function showWordPopupFor(el){
   const pop = wordPopupEl();
   const rect = el.getBoundingClientRect();
   pop.innerHTML = hit
-    ? `<span class="wp-w">${esc(hit.word)}</span><span class="wp-m">${esc(hit.meaning)}</span>`
+    ? `<span class="wp-w">${esc(reading?word:hit.word)}${reading?`（${esc(reading)}）`:''}</span><span class="wp-m">${esc(hit.meaning)}</span>`
     : `<span class="wp-w">${esc(word)}</span><span class="wp-m" style="color:var(--muted)">sem definição no dicionário</span>`;
   pop.style.display='block';
   let x = rect.left + rect.width/2 - pop.offsetWidth/2 + window.scrollX;
@@ -1615,7 +1615,7 @@ function tappableJP(raw, showFuri){
   }
   while((m=re.exec(raw))){
     if(m.index>last) emitPlain(raw.slice(last,m.index));
-    const inner = showFuri ? `<ruby>${esc(m[1])}<rt>${esc(m[2])}</rt></ruby>` : esc(m[1]);
+    const inner = showFuri ? `<ruby>${esc(m[1])}<rt${showFuri==='tap'&&isAllKnown(m[1])?' class="kn"':''}>${esc(m[2])}</rt></ruby>` : esc(m[1]);
     out+=`<span class="jpw" data-w="${esc(m[1])}" data-r="${esc(m[2])}">${inner}</span>`;
     last=re.lastIndex;
   }
@@ -1679,17 +1679,16 @@ function renderStoryList(){
   el.querySelectorAll('[data-st]').forEach(d=> d.onclick=()=>{ readState.story=d.dataset.st; renderReadDrill(); window.scrollTo(0,0); });
 }
 function renderStory(t){
-  const body=$('#drill-body'), f=readState.furi;
+  const body=$('#drill-body');
   const ever=state.profile.readEver||(state.profile.readEver={});
   const paid=state.profile.storyXP||(state.profile.storyXP={});
-  const bub=b=>{ const cap=b.who==='cap'; return `<div class="cmx-b${cap?' cap':' '+(b.t||'c')}${b.loud?' loud':''}${f?'':' nofuri'}" style="max-width:${b.w}%" data-say="${esc(b.jp.replace(/\{([^|]+)\|([^}]+)\}/g,'$2'))}">${tappableJP(b.jp,f)}<div class="cmx-tr">${esc(b.pt)} <button class="cmx-say" aria-label="Ouvir">🔊</button></div>${cap?'':`<i class="tail ${b.t||'c'}"></i>`}</div>`; };
+  const bub=b=>{ const cap=b.who==='cap'; return `<div class="cmx-b${cap?' cap':' '+(b.t||'c')}${b.loud?' loud':''}" style="max-width:${b.w}%" data-say="${esc(b.jp.replace(/\{([^|]+)\|([^}]+)\}/g,'$2'))}">${b.jp.split(/\s+/).map(w=>`<span class="nw">${tappableJP(w,'tap')}</span>`).join(' ')}<div class="cmx-tr">${esc(b.pt)} <button class="cmx-say" aria-label="Ouvir">🔊</button></div>${cap?'':`<i class="tail ${b.t||'c'}"></i>`}</div>`; };
   body.innerHTML = `
     <div class="backbar">
       <button id="r-back">← Biblioteca</button>
-      <button class="chip ${f?'on':''}" id="r-furi" style="margin-left:auto">あ furigana</button>
     </div>
-    <h2 style="font-size:21px;margin:4px 0">${furi(t.title,f)}</h2>
-    <div class="hint" style="text-align:left;margin-bottom:10px">Toque numa <b>palavra</b> para ver o significado, ou no <b>balão</b> para ver a tradução e ouvir.</div>
+    <h2 style="font-size:21px;margin:4px 0">${furi(t.title,false)}</h2>
+    <div class="hint" style="text-align:left;margin-bottom:10px">Tente ler sem ajuda. Toque numa <b>palavra</b> para ver a leitura e o significado, ou no <b>balão</b> para ver tudo e ouvir.</div>
     <div class="cmx" id="cmx">${t.panels.map(p=>`<div class="cmx-p"><img src="${t.dir+p.img}" alt="${esc(p.alt)}" decoding="async"><div class="cmx-bs">${p.b.map(bub).join('')}</div></div>`).join('')}</div>
     <button class="btn" id="st-done" style="margin-top:14px">${ever[t.id]?'Marcar como não lida':(paid[t.id]?'✅ Já li':`✅ Já li (+${t.xp} XP)`)}</button>
     <h2 class="sec-title">Palavras da história</h2>
@@ -1697,8 +1696,8 @@ function renderStory(t){
     <h2 class="sec-title">Compreensão (こたえなさい)</h2>
     <div id="read-q">${t.questions.map((q,i)=>`<div class="rq"><div class="rq-q">${i+1}. ${esc(q.q)}</div><button class="rq-show">ver resposta</button><div class="rq-a" style="display:none">${esc(q.a)}</div></div>`).join('')}</div>`;
   $('#r-back').onclick=()=>{ readState.story=null; renderReadDrill(); };
-  $('#r-furi').onclick=()=>{ readState.furi=!readState.furi; const y=window.scrollY; renderStory(t); window.scrollTo(0,y); };
   const c=$('#cmx'); attachTapLookup(c);
+  c.addEventListener('click',e=>{ c.querySelectorAll('.jpw.show').forEach(o=>o.classList.remove('show')); const w=e.target.closest('.jpw'); if(w) w.classList.add('show'); },true);
   c.querySelectorAll('.cmx-b').forEach(b=> b.onclick=e=>{
     if(e.target.closest('.cmx-say')){ speak(b.dataset.say); return; }
     const was=b.classList.contains('open'); c.querySelectorAll('.cmx-b.open').forEach(o=>o.classList.remove('open')); if(!was) b.classList.add('open');

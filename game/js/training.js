@@ -56,7 +56,7 @@ function tapDict() {
   for (const k in J) add(k, J[k]);
   return (_tapDict = D);
 }
-function tapWords(raw, furi) {
+function tapWords(raw) { // furigana de kanji já aprendido (rt.kn) só aparece no toque
   const D = tapDict(), span = (w, m, html, r) => `<span class="jw" data-w="${esc(w)}"${r ? ` data-r="${esc(r)}"` : ''} data-m="${esc(m)}">${html}</span>`;
   const plain = s => {
     let o = '';
@@ -69,7 +69,8 @@ function tapWords(raw, furi) {
   return String(raw).split(/(\{[^|}]+\|[^}]+\})/).map(p => {
     const m = p.match(/^\{([^|}]+)\|([^}]+)\}$/); if (!m) return plain(p);
     const mean = D[m[1]] || D[m[2]] || [...m[1]].map(c => D[c]).filter(Boolean).join(' + ');
-    const html = furi ? `<ruby>${esc(m[1])}<rt>${esc(m[2])}</rt></ruby>` : esc(m[1]);
+    const known = [...m[1]].every(ch => !isKanji(ch) || learned().has(ch));
+    const html = `<ruby>${esc(m[1])}<rt${known ? ' class="kn"' : ''}>${esc(m[2])}</rt></ruby>`;
     return mean ? span(m[1], mean, html, m[2]) : html;
   }).join('');
 }
@@ -169,11 +170,11 @@ Object.assign(UI, {
     const bk = $('#st-dojo', b); if (bk) bk.onclick = () => { sfx('cancel'); this.openDojo(); };
   },
   readComic(t, fromDojo) {
-    const furi = G.save.opts.comicFuri !== false, done = G.save.storyDone || (G.save.storyDone = {});
-    const bub = l => { const cap = l.who === 'cap'; return `<div class="cmx-b ${cap ? 'cap' : l.t || 'c'}${l.loud ? ' loud' : ''}${furi ? '' : ' nofuri'}" style="max-width:${l.w}%" data-say="${esc(markupKana(l.jp))}">${tapWords(l.jp, furi)}<div class="cmx-tr">${esc(l.pt)} <button class="cmx-say" aria-label="Ouvir">🔊</button></div>${cap ? '' : '<i class="tail"></i>'}</div>`; };
+    const done = G.save.storyDone || (G.save.storyDone = {});
+    const bub = l => { const cap = l.who === 'cap'; return `<div class="cmx-b ${cap ? 'cap' : l.t || 'c'}${l.loud ? ' loud' : ''}" style="max-width:${l.w}%" data-say="${esc(markupKana(l.jp))}">${l.jp.split(/\s+/).map(w => `<span class="nw">${tapWords(w)}</span>`).join(' ')}<div class="cmx-tr">${esc(l.pt)} <button class="cmx-say" aria-label="Ouvir">🔊</button></div>${cap ? '' : '<i class="tail"></i>'}</div>`; };
     const b = this.panel(`<span class="jp">${jpHTML(t.title)}</span>`, `
-      <div class="lvbar"><button class="lvchip" id="cm-back">↩ Histórias</button><button class="lvchip ${furi ? 'on' : ''}" id="cm-furi">あ furigana</button></div>
-      <p class="dim">Toque numa <b>palavra</b> pra ver o significado, ou no <b>balão</b> pra ver a tradução e ouvir.</p>
+      <div class="lvbar"><button class="lvchip" id="cm-back">↩ Histórias</button></div>
+      <p class="dim">Tente ler sem ajuda. Toque numa <b>palavra</b> pra ver a leitura e o significado, ou no <b>balão</b> pra ver tudo e ouvir.</p>
       <div class="cmx">${t.panels.map(p => `<div class="cmx-p"><img src="../${t.dir + p.img}" alt="${esc(p.alt)}" decoding="async"><div class="cmx-bs">${p.b.map(bub).join('')}</div></div>`).join('')}</div>
       <h4>Perguntas</h4>
       ${t.questions.map((q, i) => `<div class="opt"><span class="jp">${i + 1}. ${esc(q.q)}</span><button class="lvchip cm-ans">ver resposta</button><small class="jp" style="display:none">${esc(q.a)}</small></div>`).join('')}
@@ -181,10 +182,10 @@ Object.assign(UI, {
       <div class="cmx-word"></div>`, { wide: true, onClose: fromDojo ? () => Music.play(W.map.music) : null });
     const word = $('.cmx-word', b);
     $('#cm-back', b).onclick = () => { sfx('cancel'); this.openStories(fromDojo); };
-    $('#cm-furi', b).onclick = () => { G.save.opts.comicFuri = !furi; saveGame(); const y = b.scrollTop; this.readComic(t, fromDojo); $('#panel .pbody').scrollTop = y; };
     $$('.cm-ans', b).forEach(x => x.onclick = () => { x.style.display = 'none'; x.nextElementSibling.style.display = ''; });
     $$('.cmx-b', b).forEach(x => x.onclick = e => {
       const w = e.target.closest('.jw');
+      $$('.jw.show', b).forEach(o => o.classList.remove('show')); if (w) w.classList.add('show');
       if (e.target.closest('.cmx-say')) { if (!G.save.opts.voice) toast('A voz está desligada nas Opções'); speak(x.dataset.say); return; }
       if (w) { word.innerHTML = `<b class="jp">${esc(w.dataset.w)}</b>${w.dataset.r ? ` <span class="jp">(${esc(w.dataset.r)})</span>` : ''} — ${esc(w.dataset.m)}`; return; }
       word.innerHTML = '';
