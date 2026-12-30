@@ -239,6 +239,8 @@
   .cmx-p img{width:100%; height:100%; object-fit:cover; display:block;}
   .cmx-bs{position:absolute; inset:0; padding:10px; display:flex; flex-direction:column; align-items:flex-start; gap:13px; pointer-events:none;}
   .cmx-b{position:relative; pointer-events:auto; word-break:keep-all; overflow-wrap:anywhere; background:#fff; color:#17182b; border:2px solid #17182b; border-radius:18px; padding:7px 11px; font-size:16px; line-height:1.75; font-weight:600; cursor:pointer; text-align:center;}
+  /* b.low: do primeiro balão marcado em diante, vai para o pé do quadro (ponta para cima) */
+  .cmx-b.low{margin-top:auto;} .cmx-b.low ~ .cmx-b.low{margin-top:0;} .cmx-b.low .tail{bottom:auto; top:-9px; transform:rotate(225deg);}
   .cmx-b .nw{white-space:nowrap;} .cmx-b rt.kn{display:none;} .cmx-b.open rt.kn, .cmx-b .jpw.show rt.kn{display:revert;} /* leitura só no toque */
   .cmx-b.loud{border-width:3px; font-size:18px; font-weight:800;}
   .cmx-b.cap{background:#fff6d6; border-radius:4px; font-weight:500; text-align:left; font-size:15px;}
@@ -1682,7 +1684,7 @@ function renderStory(t){
   const body=$('#drill-body');
   const ever=state.profile.readEver||(state.profile.readEver={});
   const paid=state.profile.storyXP||(state.profile.storyXP={});
-  const bub=b=>{ const cap=b.who==='cap'; return `<div class="cmx-b${cap?' cap':' '+(b.t||'c')}${b.loud?' loud':''}" style="max-width:${b.w}%" data-say="${esc(b.jp.replace(/\{([^|]+)\|([^}]+)\}/g,'$2'))}">${b.jp.split(/\s+/).map(w=>`<span class="nw">${tappableJP(w,'tap')}</span>`).join(' ')}<div class="cmx-tr">${esc(b.pt)} <button class="cmx-say" aria-label="Ouvir">🔊</button></div>${cap?'':`<i class="tail ${b.t||'c'}"></i>`}</div>`; };
+  const bub=b=>{ const cap=b.who==='cap'; return `<div class="cmx-b${cap?' cap':' '+(b.t||'c')}${b.loud?' loud':''}${b.low?' low':''}" style="max-width:${b.w}%${b.a==='r'?';align-self:flex-end':''}" data-say="${esc(b.jp.replace(/\{([^|]+)\|([^}]+)\}/g,'$2'))}">${b.jp.split(/\s+/).map(w=>`<span class="nw">${tappableJP(w,'tap')}</span>`).join(' ')}<div class="cmx-tr">${esc(b.pt)} <button class="cmx-say" aria-label="Ouvir">🔊</button></div>${cap?'':`<i class="tail ${b.t||'c'}"></i>`}</div>`; };
   body.innerHTML = `
     <div class="backbar">
       <button id="r-back">← Biblioteca</button>

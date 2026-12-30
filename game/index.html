@@ -118,6 +118,8 @@ body.touch #touch { display: block; }
 .cmx-p img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cmx-bs { position: absolute; inset: 0; padding: 9px; display: flex; flex-direction: column; align-items: flex-start; gap: 13px; pointer-events: none; }
 .cmx-b { position: relative; pointer-events: auto; word-break: keep-all; overflow-wrap: anywhere; background: #fff; color: #17182b; border: 2px solid #17182b; border-radius: 18px; padding: 6px 10px; font-family: var(--jp); font-size: 15.5px; line-height: 1.75; font-weight: 600; cursor: pointer; text-align: center; }
+/* b.low: do primeiro balão marcado em diante, vai para o pé do quadro (ponta para cima) */
+.cmx-b.low{margin-top:auto;} .cmx-b.low ~ .cmx-b.low{margin-top:0;} .cmx-b.low .tail{bottom:auto; top:-9px; transform:rotate(225deg);}
 .cmx-b .nw { white-space: nowrap; } .cmx-b rt.kn { display: none; } .cmx-b.open rt.kn, .cmx-b .jw.show rt.kn { display: revert; } /* leitura só no toque */
 .cmx-b.loud { border-width: 3px; font-size: 17.5px; font-weight: 800; }
 .cmx-b.cap { background: #fff6d6; border-radius: 4px; font-weight: 500; text-align: left; font-size: 14.5px; }

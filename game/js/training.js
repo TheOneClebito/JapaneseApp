@@ -171,7 +171,7 @@ Object.assign(UI, {
   },
   readComic(t, fromDojo) {
     const done = G.save.storyDone || (G.save.storyDone = {});
-    const bub = l => { const cap = l.who === 'cap'; return `<div class="cmx-b ${cap ? 'cap' : l.t || 'c'}${l.loud ? ' loud' : ''}" style="max-width:${l.w}%" data-say="${esc(markupKana(l.jp))}">${l.jp.split(/\s+/).map(w => `<span class="nw">${tapWords(w)}</span>`).join(' ')}<div class="cmx-tr">${esc(l.pt)} <button class="cmx-say" aria-label="Ouvir">🔊</button></div>${cap ? '' : '<i class="tail"></i>'}</div>`; };
+    const bub = l => { const cap = l.who === 'cap'; return `<div class="cmx-b ${cap ? 'cap' : l.t || 'c'}${l.loud ? ' loud' : ''}${l.low ? ' low' : ''}" style="max-width:${l.w}%${l.a === 'r' ? ';align-self:flex-end' : ''}" data-say="${esc(markupKana(l.jp))}">${l.jp.split(/\s+/).map(w => `<span class="nw">${tapWords(w)}</span>`).join(' ')}<div class="cmx-tr">${esc(l.pt)} <button class="cmx-say" aria-label="Ouvir">🔊</button></div>${cap ? '' : '<i class="tail"></i>'}</div>`; };
     const b = this.panel(`<span class="jp">${jpHTML(t.title)}</span>`, `
       <div class="lvbar"><button class="lvchip" id="cm-back">↩ Histórias</button></div>
       <p class="dim">Tente ler sem ajuda. Toque numa <b>palavra</b> pra ver a leitura e o significado, ou no <b>balão</b> pra ver tudo e ouvir.</p>

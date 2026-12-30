@@ -1,6 +1,6 @@
 import glob,os,sys
 from PIL import Image
-D=sys.argv[1]  # pasta de saida, ex.: ../../stories/st2; os.makedirs(D,exist_ok=True)
+D=sys.argv[1]; os.makedirs(D,exist_ok=True)  # pasta de saida, ex.: ../../stories/st2
 def save(im,n):
     w,h=im.size; r=3/4
     if w/h>r: nw=int(h*r); x=(w-nw)//2; im=im.crop((x,0,x+nw,h))
