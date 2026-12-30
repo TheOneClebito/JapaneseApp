@@ -1,5 +1,7 @@
 // Service worker — cache-first offline para o app funcionar sem internet.
-const CACHE = 'jpstudy-v56';
+const CACHE = 'jpstudy-v57';
+// Quadros das histórias: cache próprio, que sobrevive às trocas de versão do app.
+const STORY_CACHE = 'jpstories';
 const ASSETS = [
   './',
   './index.html',
@@ -13,6 +15,7 @@ const ASSETS = [
   './tatoeba-sentences.js',
   './reading-texts.js',
   './tadoku-books.js',
+  './stories.js',
   './writing-sentences.js',
   './jp-dict.js',
   './verbs.js',
@@ -45,7 +48,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
   e.respondWith(
-    caches.open(CACHE).then((cache) =>
+    caches.open(url.pathname.includes('/stories/') ? STORY_CACHE : CACHE).then((cache) =>
       cache.match(e.request).then((cached) => {
         const network = fetch(e.request).then((res) => {
           if (res && res.status === 200) cache.put(e.request, res.clone());

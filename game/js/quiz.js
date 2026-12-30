@@ -45,7 +45,7 @@ let _vocab = null;
 function allVocab() {
   if (_vocab) return _vocab;
   const seen = new Set(); _vocab = [];
-  (window.VOCAB_DECKS || []).forEach(d => d.cards.forEach(c => {
+  (window.VOCAB_DECKS || []).filter(d => !d.side).forEach(d => d.cards.forEach(c => { // side: mangá fica fora do Dojo
     if (/[A-Za-z]/.test(c.jp) || seen.has(c.jp)) return;
     seen.add(c.jp); _vocab.push({ jp: c.jp, kana: c.kana || c.jp, mean: c.mean, ex: c.ex, exTr: c.exTr, lv: +((d.id.match(/^b(\d)/) || [0, 2])[1]) });
   }));

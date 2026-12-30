@@ -535,7 +535,7 @@ window.VOCAB_DECKS = [
     { jp:'こうざん', mean:'montanha alta (高山)', ex:'こうざんは さむいです。', exTr:'Montanhas altas são frias.' },
     { jp:'さい', mean:'anos de idade (〜歳)', ex:'むすこは ろくさいです。', exTr:'Meu filho tem seis anos.' }
   ]},
-  { id:'b4-m-crystal1', name:'📖 Mangá — Crystal Hunters cap. 1', cards:[
+  { id:'b4-m-crystal1', side:true, name:'📖 Mangá — Crystal Hunters cap. 1', cards:[
     { jp:'けん', mean:'espada (剣)', ex:'カルは けんが ほしい。', exTr:'O Karu quer a espada.' },
     { jp:'かいぶつ', mean:'monstro (怪物)', ex:'もりに かいぶつが いる。', exTr:'Tem um monstro na floresta.' },
     { jp:'いっていい', mean:'pode ir (行っていい). て + いい = ter permissão', ex:'もう いっていい？', exTr:'Já posso ir?' },
