@@ -171,11 +171,11 @@ Object.assign(UI, {
   },
   readComic(t, fromDojo) {
     const done = G.save.storyDone || (G.save.storyDone = {});
-    const bub = l => { const cap = l.who === 'cap'; return `<div class="cmx-b ${cap ? 'cap' : l.t || 'c'}${l.loud ? ' loud' : ''}${l.low ? ' low' : ''}" style="max-width:${l.w}%${l.a === 'r' ? ';align-self:flex-end' : ''}" data-say="${esc(markupKana(l.jp))}">${l.jp.split(/\s+/).map(w => `<span class="nw">${tapWords(w)}</span>`).join(' ')}<div class="cmx-tr">${esc(l.pt)} <button class="cmx-say" aria-label="Ouvir">🔊</button></div>${cap ? '' : '<i class="tail"></i>'}</div>`; };
+    const bub = l => { const cap = l.who === 'cap'; return `<div class="cmx-b ${cap ? 'cap' : l.t || 'c'}${l.loud ? ' loud' : ''}${l.low ? ' low' : ''}" style="max-width:${l.w}%${l.a === 'r' ? ';align-self:flex-end' : ''}${l.y != null ? `;position:absolute;left:${l.x}%;top:${l.y}%;margin:0` : ''}" data-jp="${esc(l.jp)}" data-pt="${esc(l.pt)}" data-say="${esc(markupKana(l.jp))}">${l.jp.split(/\s+/).map(w => `<span class="nw">${tapWords(w)}</span>`).join(' ')}<div class="cmx-tr">${esc(l.pt)} <button class="cmx-say" aria-label="Ouvir">🔊</button></div>${cap ? '' : '<i class="tail"></i>'}</div>`; };
     const b = this.panel(`<span class="jp">${jpHTML(t.title)}</span>`, `
       <div class="lvbar"><button class="lvchip" id="cm-back">↩ Histórias</button></div>
       <p class="dim">Tente ler sem ajuda. Toque numa <b>palavra</b> pra ver a leitura e o significado, ou no <b>balão</b> pra ver tudo e ouvir.</p>
-      <div class="cmx">${t.panels.map(p => `<div class="cmx-p"><img src="../${t.dir + p.img}" alt="${esc(p.alt)}" decoding="async"><div class="cmx-bs">${p.b.map(bub).join('')}</div></div>`).join('')}</div>
+      <div class="cmx${t.page ? ' pg' : ''}">${t.panels.map(p => `<div class="cmx-p ${p.s || ''}"><img src="../${t.dir + p.img}" alt="${esc(p.alt)}" decoding="async"><div class="cmx-bs">${p.b.map(bub).join('')}</div></div>`).join('')}</div>
       <h4>Perguntas</h4>
       ${t.questions.map((q, i) => `<div class="opt"><span class="jp">${i + 1}. ${esc(q.q)}</span><button class="lvchip cm-ans">ver resposta</button><small class="jp" style="display:none">${esc(q.a)}</small></div>`).join('')}
       <div class="brow"><button class="btn" id="cm-done">${done[t.id] ? '✅ Já li' : '✅ Já li (prêmio!)'}</button></div>
@@ -187,9 +187,11 @@ Object.assign(UI, {
       const w = e.target.closest('.jw');
       $$('.jw.show', b).forEach(o => o.classList.remove('show')); if (w) w.classList.add('show');
       if (e.target.closest('.cmx-say')) { if (!G.save.opts.voice) toast('A voz está desligada nas Opções'); speak(x.dataset.say); return; }
-      if (w) { word.innerHTML = `<b class="jp">${esc(w.dataset.w)}</b>${w.dataset.r ? ` <span class="jp">(${esc(w.dataset.r)})</span>` : ''} — ${esc(w.dataset.m)}`; return; }
+      if (w) { word.classList.remove('ln'); word.innerHTML = `<b class="jp">${esc(w.dataset.w)}</b>${w.dataset.r ? ` <span class="jp">(${esc(w.dataset.r)})</span>` : ''} — ${esc(w.dataset.m)}`; return; }
       word.innerHTML = '';
       const was = x.classList.contains('open'); $$('.cmx-b.open', b).forEach(o => o.classList.remove('open')); if (!was) x.classList.add('open');
+      word.classList.toggle('ln', !!t.page && !was);
+      if (t.page && !was) { word.innerHTML = jpHTML(x.dataset.jp, true) + `<small>${esc(x.dataset.pt)} <button class="cmx-say" aria-label="Ouvir">🔊</button></small>`; $('.cmx-say', word).onclick = () => { if (!G.save.opts.voice) toast('A voz está desligada nas Opções'); speak(x.dataset.say); }; }
     });
     $('#cm-done', b).onclick = () => {
       const first = !done[t.id]; done[t.id] = true;

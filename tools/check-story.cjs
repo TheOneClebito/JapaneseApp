@@ -16,7 +16,7 @@ for(const d of VOCAB_DECKS) if(!d.side) for(const c of d.cards) if(/ます$/.tes
 const isVerb=t=>VF.has(t)||(/(ました|ません)/.test(t)&&corpus.includes(t.replace(/(ました|ません).*$/,'ます')))||VF.has(t.replace(/(ます|ません|ました|ませんでした|ましょう|たい|たくない|すぎます)(です|か|ね|よ)*$/,''));
 const isAdj=t=>{ const m=t.match(/^(.+)くない(です)?$/); return !!m&&corpus.includes(m[1]+'い'); };
 const dex=new Set(W.KANJI_DEX.map(k=>k.c)); let bad=0;
-const END=/(です|ですか|ですね|から|すぎる|すぎます|たい|たくない|しか|まえ|も|は|が|を|に|の|か|ね|よ|で|い)$/;
+const END=/(じゃ|より|です|ですか|ですね|から|すぎる|すぎます|たい|たくない|しか|まえ|も|は|が|を|に|の|か|ね|よ|で|い)$/;
 const OK=new Set(['こんにちは','ひです','めは','ごねん']); // cumprimento; 休みの日です
 for(const s of STORIES){
   const lines=[s.title,...s.panels.flatMap(p=>p.b.map(b=>b.jp)),...s.questions.flatMap(q=>[q.q,q.a.replace(/（.+?）/g,'')])], names=s.cast.map(c=>c[0]);

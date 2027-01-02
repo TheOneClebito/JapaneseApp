@@ -250,6 +250,13 @@
   .cmx-b i.l{left:24px;} .cmx-b i.r{right:24px;} .cmx-b i.c{left:calc(50% - 7px);}
   .cmx-tr{display:none; font-size:13px; line-height:1.35; font-weight:500; color:#4a4d6b; border-top:1px solid #d9dbea; margin-top:5px; padding-top:5px;}
   .cmx-b.open .cmx-tr{display:block;}
+  /* página de mangá (t.page): grade de 2 colunas. Quadro: normal 3:4, .w largo 4:3, .h meia largura */
+  .cmx.pg{display:grid; grid-template-columns:1fr 1fr; gap:7px;}
+  .cmx.pg .cmx-p{grid-column:span 2; border-radius:4px; border:2px solid #17182b;} .cmx.pg .cmx-p.w{aspect-ratio:4/3;} .cmx.pg .cmx-p.h{grid-column:span 1;}
+  .cmx.pg .cmx-bs{gap:11px; padding:8px;} .cmx.pg .cmx-b{font-size:15px; line-height:1.55; padding:5px 10px;} .cmx.pg .cmx-b.loud{font-size:17px;} .cmx.pg .cmx-b.cap{font-size:14px;}
+  .cmx.pg .h .cmx-bs{padding:5px;} .cmx.pg .h .cmx-b{font-size:13.5px; padding:4px 7px; border-radius:14px;} .cmx.pg .h .cmx-b.loud{font-size:15px;}
+  .cmx.pg .cmx-b.open{background:#e9e4ff;} .cmx.pg .cmx-b.open .cmx-tr{display:none;} .cmx.pg .cmx-b.open rt.kn{display:none;} .cmx.pg .cmx-b .show rt.kn{display:revert;}
+  .cmx-bar{position:sticky; bottom:calc(74px + env(safe-area-inset-bottom)); z-index:20; max-width:560px; margin:8px auto 0; background:#17182b; color:#fff; border:2px solid var(--accent2); border-radius:12px; padding:8px 12px; font-size:17px; line-height:1.8;} .cmx-bar:empty{display:none;} .cmx-bar small{display:block; font-size:14px; line-height:1.4; color:#cfd2ea;}
   .cmx-say{background:none; border:none; font-size:16px; padding:4px 8px; cursor:pointer;}
   .cmx-cover{width:64px; height:64px; object-fit:cover; border-radius:10px; flex:none;}
   /* regra do te-form */
@@ -1684,14 +1691,15 @@ function renderStory(t){
   const body=$('#drill-body');
   const ever=state.profile.readEver||(state.profile.readEver={});
   const paid=state.profile.storyXP||(state.profile.storyXP={});
-  const bub=b=>{ const cap=b.who==='cap'; return `<div class="cmx-b${cap?' cap':' '+(b.t||'c')}${b.loud?' loud':''}${b.low?' low':''}" style="max-width:${b.w}%${b.a==='r'?';align-self:flex-end':''}" data-say="${esc(b.jp.replace(/\{([^|]+)\|([^}]+)\}/g,'$2'))}">${b.jp.split(/\s+/).map(w=>`<span class="nw">${tappableJP(w,'tap')}</span>`).join(' ')}<div class="cmx-tr">${esc(b.pt)} <button class="cmx-say" aria-label="Ouvir">🔊</button></div>${cap?'':`<i class="tail ${b.t||'c'}"></i>`}</div>`; };
+  const bub=b=>{ const cap=b.who==='cap'; return `<div class="cmx-b${cap?' cap':' '+(b.t||'c')}${b.loud?' loud':''}${b.low?' low':''}" style="max-width:${b.w}%${b.a==='r'?';align-self:flex-end':''}${b.y!=null?`;position:absolute;left:${b.x}%;top:${b.y}%;margin:0`:''}" data-jp="${esc(b.jp)}" data-pt="${esc(b.pt)}" data-say="${esc(b.jp.replace(/\{([^|]+)\|([^}]+)\}/g,'$2'))}">${b.jp.split(/\s+/).map(w=>`<span class="nw">${tappableJP(w,'tap')}</span>`).join(' ')}<div class="cmx-tr">${esc(b.pt)} <button class="cmx-say" aria-label="Ouvir">🔊</button></div>${cap?'':`<i class="tail ${b.t||'c'}"></i>`}</div>`; };
   body.innerHTML = `
     <div class="backbar">
       <button id="r-back">← Biblioteca</button>
     </div>
     <h2 style="font-size:21px;margin:4px 0">${furi(t.title,false)}</h2>
     <div class="hint" style="text-align:left;margin-bottom:10px">Tente ler sem ajuda. Toque numa <b>palavra</b> para ver a leitura e o significado, ou no <b>balão</b> para ver tudo e ouvir.</div>
-    <div class="cmx" id="cmx">${t.panels.map(p=>`<div class="cmx-p"><img src="${t.dir+p.img}" alt="${esc(p.alt)}" decoding="async"><div class="cmx-bs">${p.b.map(bub).join('')}</div></div>`).join('')}</div>
+    <div class="cmx${t.page?' pg':''}" id="cmx">${t.panels.map(p=>`<div class="cmx-p ${p.s||''}"><img src="${t.dir+p.img}" alt="${esc(p.alt)}" decoding="async"><div class="cmx-bs">${p.b.map(bub).join('')}</div></div>`).join('')}</div>
+    <div class="cmx-bar" id="cmx-bar"></div>
     <button class="btn" id="st-done" style="margin-top:14px">${ever[t.id]?'Marcar como não lida':(paid[t.id]?'✅ Já li':`✅ Já li (+${t.xp} XP)`)}</button>
     <h2 class="sec-title">Palavras da história</h2>
     <div>${t.vocab.map(v=>`<div class="rvocab"><span class="rv-jp">${esc(v.jp)}</span><span class="rv-pt">${esc(v.pt)}</span></div>`).join('')}</div>
@@ -1703,6 +1711,7 @@ function renderStory(t){
   c.querySelectorAll('.cmx-b').forEach(b=> b.onclick=e=>{
     if(e.target.closest('.cmx-say')){ speak(b.dataset.say); return; }
     const was=b.classList.contains('open'); c.querySelectorAll('.cmx-b.open').forEach(o=>o.classList.remove('open')); if(!was) b.classList.add('open');
+    if(t.page){ const bar=$('#cmx-bar'); bar.innerHTML = was?'':furi(b.dataset.jp,true)+`<small>${esc(b.dataset.pt)} <button class="cmx-say" aria-label="Ouvir">🔊</button></small>`; const s=bar.querySelector('.cmx-say'); if(s) s.onclick=()=>speak(b.dataset.say); }
   });
   $('#read-q').querySelectorAll('.rq-show').forEach(b=> b.onclick=()=>{ b.nextElementSibling.style.display='block'; b.style.display='none'; });
   $('#st-done').onclick=()=>{

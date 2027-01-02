@@ -133,6 +133,13 @@ body.touch #touch { display: block; }
 .cmx-b .jw:active { background: rgba(124,108,255,.35); }
 .cmx-word { position: sticky; bottom: 0; z-index: 5; max-width: 520px; margin: 8px auto 0; background: #17182b; border: 2px solid var(--gold); border-radius: 12px; padding: 8px 12px; }
 .cmx-word:empty { display: none; }
+/* página de mangá (t.page): grade de 2 colunas. Quadro: normal 3:4, .w largo 4:3, .h meia largura */
+.cmx.pg{display:grid; grid-template-columns:1fr 1fr; gap:7px;}
+.cmx.pg .cmx-p{grid-column:span 2; border-radius:4px; border:2px solid #17182b;} .cmx.pg .cmx-p.w{aspect-ratio:4/3;} .cmx.pg .cmx-p.h{grid-column:span 1;}
+.cmx.pg .cmx-bs{gap:11px; padding:8px;} .cmx.pg .cmx-b{font-size:15px; line-height:1.55; padding:5px 10px;} .cmx.pg .cmx-b.loud{font-size:17px;} .cmx.pg .cmx-b.cap{font-size:14px;}
+.cmx.pg .h .cmx-bs{padding:5px;} .cmx.pg .h .cmx-b{font-size:13.5px; padding:4px 7px; border-radius:14px;} .cmx.pg .h .cmx-b.loud{font-size:15px;}
+.cmx.pg .cmx-b.open{background:#e9e4ff;} .cmx.pg .cmx-b.open .cmx-tr{display:none;} .cmx.pg .cmx-b.open rt.kn{display:none;} .cmx.pg .cmx-b .show rt.kn{display:revert;}
+.cmx-word.ln { font-family: var(--jp); font-size: 17px; line-height: 1.8; } .cmx-word small { display: block; font-size: 14px; line-height: 1.4; opacity: .85; }
 .lib-cover { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; flex: none; }
 .dexsum { text-align: center; margin-bottom: 8px; }
 .dexgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; }
